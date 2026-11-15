@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0e565e">
+<meta name="description" content="SPEC Chest X-ray Learning Hub: free 10-minute RIPE and ABCDE preparation for respiratory therapy students, with a practice chest radiograph and feedback.">
+<title>Chest X-ray Learning Hub | SPEC</title>
+<style>
+:root{--ink:#12283b;--ink2:#39536a;--teal:#087b82;--deep:#074b58;--aqua:#dff5f1;--mint:#f1faf7;--sky:#e9f5fa;--coral:#e58a67;--cream:#fbf9f5;--line:#dbe8e6;--paper:#fff;--shadow:0 14px 35px rgba(6,50,60,.07);--radius:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color:var(--ink);background:var(--cream);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#046e7a;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration:underline}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e6a46e;outline-offset:3px}
+.skip{position:absolute;top:-100px;left:12px;background:#fff;padding:9px 14px;z-index:500}
+.skip:focus{top:10px}
+.container{width:min(1160px,calc(100% - 42px));margin-inline:auto}
+.header{background:rgba(255,255,255,.94);position:sticky;top:0;z-index:25;border-bottom:1px solid #e8eeeb;backdrop-filter:blur(12px)}
+.header-inner{min-height:75px;display:flex;gap:20px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;font-size:1.05rem;font-weight:900;letter-spacing:-.08em;color:#fff;background:linear-gradient(145deg,#0b6874,#0a9f9e);box-shadow:0 5px 15px rgba(5,90,100,.21)}
+.brand-text{line-height:1.16}.brand-text b{display:block;font-size:1.14rem;letter-spacing:-.03em}.brand-text small{font-size:.7rem;letter-spacing:.07em;color:var(--ink2);text-transform:uppercase}
+.nav{display:flex;gap:20px;align-items:center;font-size:.88rem;font-weight:700}.nav a{text-decoration:none;color:var(--ink2)}.nav a:hover{color:var(--teal)}
+.nav .navhome{border:1px solid #cddfdd;border-radius:100px;padding:9px 15px}
+.hero{background:radial-gradient(950px 480px at 80% 10%,rgba(83,215,192,.25),transparent 60%),linear-gradient(125deg,#092a3c 0%,#0b525b 58%,#0d6e72 100%);color:#fff;padding:72px 0 65px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:55px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.hero .eyebrow{color:#b3ece4}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--coral);display:inline-block}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2.45rem,5.7vw,4.7rem);line-height:1.06;letter-spacing:-.055em;margin:17px 0 17px;max-width:660px}
+.hero-sub{font-size:clamp(1.05rem,1.8vw,1.26rem);color:#d7e9ec;max-width:620px;margin-bottom:25px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.chip{padding:7px 12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.17);border-radius:100px;color:#eafffd;font-size:.83rem}
+.cta-row{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.btn{border:0;border-radius:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;text-decoration:none;line-height:1.35;min-height:46px;transition:transform .13s,background-color .13s}
+.btn:hover{transform:translateY(-1px);text-decoration:none}
+.btn-primary{background:#a6eee2;color:#0b3442}
+.btn-outline{color:#fff;border:1px solid rgba(255,255,255,.48);background:transparent}
+.btn-dark{background:var(--deep);color:#fff}
+.btn-soft{background:var(--aqua);color:#074f55}
+.hero-art{position:relative;min-height:335px;display:flex;align-items:center;justify-content:center}
+.hero-art::before{content:"";position:absolute;inset:20px 28px;border:1px solid rgba(255,255,255,.2);border-radius:36px;transform:rotate(-7deg)}
+.hero-art .main-art{width:min(100%,430px);height:auto;filter:drop-shadow(0 23px 40px rgba(0,16,32,.2))}
+.art-pill{position:absolute;right:0;bottom:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.13);backdrop-filter:blur(6px);padding:12px 16px;border-radius:16px;font-size:.82rem;font-weight:800}
+.topline{height:7px;background:linear-gradient(90deg,#0f8b8e 0 35%,#81d9cd 35% 72%,#e19b73 72%)}
+main section{padding-block:60px}
+.section-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:25px}
+.section-tag{font-size:.74rem;font-weight:900;color:var(--teal);letter-spacing:.13em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(1.8rem,3.1vw,2.65rem);line-height:1.12;letter-spacing:-.044em;margin-bottom:11px}
+.section-lead{color:var(--ink2);max-width:690px;margin-bottom:0}
+.timepill{white-space:nowrap;border-radius:100px;background:var(--aqua);color:var(--deep);padding:7px 12px;font-size:.82rem;font-weight:800}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.note{padding:20px 23px;border:1px solid #a4d8d5;border-left:5px solid var(--teal);background:#effaf8;border-radius:16px;color:var(--ink)}
+.note strong{color:var(--deep)}
+.note p{margin:5px 0 0;color:var(--ink2)}
+.intro-block{padding:34px 0 4px}
+.syllabus{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:21px}
+.syllabus .card{border:1px solid var(--line);background:#fff;border-radius:18px;padding:22px}
+.syllabus .n{font-size:.78rem;font-weight:900;color:var(--teal);letter-spacing:.1em}
+.syllabus h3{font-size:1.07rem;margin:8px 0 8px}.syllabus p{color:var(--ink2);font-size:.92rem;margin:0}
+.progress-area{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:25px}
+.progress-label{font-size:.82rem;color:var(--ink2);font-weight:750;white-space:nowrap}
+.progress-bar{flex:1;background:#dce9e6;border-radius:100px;height:9px;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,#08a6a4,#69cfae);height:100%;width:0;transition:width .3s}
+.module{border-top:1px solid var(--line)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ripe-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;min-height:158px}
+.ripe-icon{display:inline-grid;place-items:center;width:41px;height:41px;background:#dbf5ef;color:var(--deep);border-radius:12px;font-weight:900;font-size:1.2rem}
+.ripe-card h3{margin:9px 0 6px;font-size:1.05rem}.ripe-card p{font-size:.89rem;color:var(--ink2);margin:0}
+.image-card{padding:16px}
+.imgbox{position:relative;background:#182d38;border-radius:15px;overflow:hidden;min-height:310px;display:grid;place-items:center}
+.imgbox img{display:block;width:100%;height:420px;object-fit:contain;position:relative;z-index:1}
+.imgbox .placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#aecfd3;font-weight:700;padding:40px;text-align:center;z-index:0}
+.figcaption{display:flex;justify-content:space-between;gap:15px;color:#687e8e;font-size:.78rem;margin-top:12px;line-height:1.4}
+.micro{font-size:.8rem;color:#5c7786}
+.callout{background:#eff8f4;border-radius:14px;padding:16px;margin-top:15px;color:#284b50;font-size:.91rem}
+.actionline{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.complete{border:1px solid #b9d9d4;background:#fff;color:#16575e;border-radius:13px;padding:12px 17px;font-weight:800}
+.complete.is-done{background:#dcf7ee;border-color:#74c3aa}
+.complete.is-done::before{content:'✓ ';font-weight:900}
+.hint{font-size:.83rem;color:var(--ink2)}
+.abcde{display:grid;gap:9px}
+.ab-row{display:grid;grid-template-columns:58px 1fr;gap:13px;align-items:stretch}
+.ab-letter{display:grid;place-items:center;border-radius:14px;background:#dff5f1;color:var(--deep);font-weight:900;font-size:1.52rem}
+.ab-info{padding:15px 17px;background:#fff;border:1px solid var(--line);border-radius:15px}
+.ab-info h3{margin:0 0 3px;font-size:1.03rem}.ab-info p{margin:0;color:var(--ink2);font-size:.9rem}
+.script-card{padding:24px;background:linear-gradient(155deg,#eaf6f4,#fff)}
+.script-card h3{font-size:1.26rem;margin-bottom:6px}
+.script{font-size:.94rem;color:#254653;line-height:1.76}
+.script strong{color:var(--deep)}
+.tap-toggle{border:1px solid var(--line);padding:15px 17px;border-radius:14px;background:#fff;margin-top:16px}
+.tap-toggle summary{cursor:pointer;font-weight:850;color:var(--deep)}
+.tap-toggle p{margin:13px 0 0;color:var(--ink2);font-size:.9rem}
+.accent-band{margin:15px 0 0;border-radius:16px;background:#0d5c66;padding:16px 18px;color:#fff;font-weight:800;line-height:1.45}
+.challenge-shell{display:grid;grid-template-columns:1fr 1.1fr;gap:25px;align-items:start}
+.quiz{padding:23px}
+.question{padding:0 0 19px;margin:0 0 20px;border:0;border-bottom:1px solid #e6efec}
+.question:last-of-type{border:0;padding-bottom:0;margin-bottom:14px}
+.question legend{font-weight:900;color:var(--ink);padding:0;line-height:1.4;margin-bottom:11px;font-size:.98rem}
+.answer{display:flex;gap:10px;align-items:flex-start;margin:8px 0;border-radius:12px;padding:10px 12px;background:#f5f9f8;border:1px solid transparent;cursor:pointer;font-size:.88rem}
+.answer:has(input:checked){background:#e6f5f1;border-color:#92cec4}
+.answer input{margin-top:3px;accent-color:#087c7e}
+.feedback{margin-top:16px;padding:14px 16px;background:#eff9f5;border:1px solid #a1d5c5;border-radius:14px;display:none;font-size:.91rem}
+.feedback.active{display:block}
+.feedback .score{font-weight:900;font-size:1.03rem;color:var(--deep)}
+.feedback p{margin:10px 0 0}
+.quiz-status{color:#8d522d;font-size:.86rem;min-height:20px}
+.speech-template{padding:22px 25px;background:#e9f6f4;border:1px solid #c2e3df;border-radius:17px;margin-top:20px}
+.speech-template strong{color:var(--deep)}.speech-template p{margin:9px 0 0;color:#355860}
+.preview{padding:15px 0 10px}
+.preview details{border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px 19px;margin-bottom:9px}
+.preview summary{cursor:pointer;font-weight:900}
+.preview details p{color:var(--ink2);margin:9px 0 0;font-size:.91rem}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:21px}
+.phase{padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.phase .clock{color:var(--teal);font-weight:900;font-size:.82rem}.phase h3{font-size:.96rem;margin:8px 0 4px}.phase p{font-size:.83rem;color:var(--ink2);margin:0}
+.finish{background:linear-gradient(120deg,#0b3549,#0d6b71);color:#fff;border-radius:24px;padding:30px 32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.finish h2{font-size:1.7rem;margin-bottom:8px}.finish p{margin:0;color:#d5e9e9}
+.finish .btn{background:#b9f1e7;color:#0b3744;white-space:nowrap}
+.footer{background:#0d2939;color:#c6dbdd;padding:30px 0 38px}
+.footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.footer b{color:#fff}.footer small{font-size:.77rem;color:#b3cdd1}.footer a{color:#9fe7e1}
+.refs{font-size:.81rem;color:var(--ink2);margin-top:23px}.refs p{margin:0 0 7px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.hero-grid,.twocol,.challenge-shell{grid-template-columns:1fr}.hero-art{min-height:240px;order:-1}.hero-art .main-art{max-height:245px}.hero{padding:40px 0 49px}.nav{gap:9px}.nav a:not(.navhome){display:none}.timeline{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.container{width:min(100% - 26px,540px)}.header-inner{min-height:68px}.brand-mark{height:39px;width:39px}.brand-text b{font-size:1.03rem}.brand-text small{font-size:.59rem}.nav .navhome{padding:8px 10px;font-size:.75rem}main section{padding-block:43px}.hero-art{display:none}.hero{padding:50px 0 48px}.syllabus{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.section-intro{flex-direction:column;align-items:start;gap:10px}.imgbox img{height:350px}.timeline{grid-template-columns:1fr 1fr}.finish{grid-template-columns:1fr;padding:25px}.finish .btn{justify-self:start}.ab-row{grid-template-columns:48px 1fr}.ab-letter{font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+@media print{.header,.cta-row,.complete,.finish .btn,.nav,.topline{display:none!important}body{background:#fff}.hero{color:#000;background:#fff;padding:20px 0}.hero-sub,.hero .eyebrow{color:#333}.hero-art{display:none}main section{padding-block:17px}.panel{box-shadow:none}.container{width:100%}.imgbox img{height:300px}.module{break-before:page}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to learning content</a>
+<header class="header">
+ <div class="container header-inner">
+  <a class="brand" href="https://specpediatrics.github.io/" aria-label="SPEC home"><span class="brand-mark" aria-hidden="true">S<span style="font-size:.7rem">✦</span></span><span class="brand-text"><b>SPEC</b><small>Southwest Pediatric Education Collaborative</small></span></a>
+  <nav class="nav" aria-label="Site navigation"><a href="#before">Start here</a><a href="#ripe">RIPE</a><a href="#abcde">ABCDE</a><a href="#practice">Practice</a><a class="navhome" href="https://specpediatrics.github.io/">SPEC Home ↗</a></nav>
+ </div>
+</header>
+<div class="topline"></div>
+<section class="hero" aria-labelledby="hero-title">
+ <div class="container hero-grid">
+  <div>
+   <span class="eyebrow"><span class="dot"></span> SPEC · Respiratory Therapy Education</span>
+   <h1 id="hero-title">Chest X-ray<br>Learning Hub</h1>
+   <p class="hero-sub">Read it. Say it. Apply it.<br>A short, practical guide to interpreting chest radiographs with confidence.</p>
+   <div class="chips"><span class="chip">10-minute online preparation</span><span class="chip">RIPE → ABCDE</span><span class="chip">Free · Mobile friendly</span></div>
+   <div class="cta-row"><a class="btn btn-primary" href="#before">Start learning <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#workshop">See workshop schedule</a></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+   <svg class="main-art" viewBox="0 0 460 395" role="presentation" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="lungL" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7ede9"/><stop offset="1" stop-color="#3ab2b1"/></linearGradient><linearGradient id="lungR" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a4e9e2"/><stop offset="1" stop-color="#228b9b"/></linearGradient></defs>
+    <rect x="58" y="14" width="344" height="360" rx="31" fill="#0a2537" stroke="#7cc9c7" stroke-opacity=".5" stroke-width="2"/>
+    <rect x="77" y="32" width="306" height="323" rx="21" fill="#153d4c"/>
+    <g opacity=".48" fill="none" stroke="#7fcfd0" stroke-width="3"><path d="M94 87 Q235 41 366 87"/><path d="M88 119 Q230 73 373 119"/><path d="M89 154 Q232 110 374 154"/><path d="M91 191 Q230 155 371 191"/><path d="M96 228 Q230 198 368 228"/><path d="M106 267 Q230 240 358 267"/><path d="M119 305 Q229 285 344 305"/></g>
+    <path d="M225 96 C201 93 176 100 156 116 C133 132 122 156 119 198 C114 248 127 286 157 305 C181 321 202 308 209 281 C215 251 219 208 220 174 Z" fill="url(#lungL)" fill-opacity=".83" stroke="#bff5ed" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M238 98 C264 93 293 104 310 125 C326 148 340 178 341 211 C343 265 330 294 304 310 C278 322 252 305 250 278 C246 238 243 203 240 176 Z" fill="url(#lungR)" fill-opacity=".83" stroke="#bff5ed" stroke-opacity=".5" stroke-width="2"/>
+    <path d="M228 56 L230 151 M230 144 L204 184 M230 144 L256 182" stroke="#f1ffff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+    <path d="M210 184 L181 215 M256 182 L284 219" stroke="#d1f8f3" stroke-width="5" stroke-linecap="round" opacity=".77"/>
+    <path d="M227 222 Q261 203 278 246 Q289 280 256 302 Q229 314 218 285 Q208 251 227 222Z" fill="#f3b595" opacity=".88"/>
+    <g stroke="#a9e9e3" opacity=".65" stroke-width="4" fill="none" stroke-linecap="round"><path d="M122 308 Q176 329 223 311"/><path d="M241 314 Q294 329 339 306"/></g>
+    <circle cx="333" cy="72" r="22" fill="#edaa80"/><path d="M323 72 h20 M333 62 v20" stroke="#073a47" stroke-width="3" stroke-linecap="round"/>
+    <text x="88" y="344" fill="#b4d5d6" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2">RIPE   •   ABCDE</text>
+   </svg>
+   <div class="art-pill">Structure before diagnosis</div>
+  </div>
+ </div>
+</section>
+<main id="main">
+ <section id="before" class="intro-block">
+  <div class="container">
+   <div class="section-tag">Before you begin</div>
+   <div class="section-intro"><div><h2>From looking at an image to explaining a finding.</h2><p class="section-lead">Your preparation has one goal: arrive at the live workshop ready to describe what you see out loud—not just guess a diagnosis.</p></div><span class="timepill">About 10 minutes</span></div>
+   <div class="note" role="note"><strong>For students participating in the education research study:</strong><p>Complete the <b>baseline pre-test provided separately by your instructor before opening these learning modules</b>. Do not use this page during the pre-test. This website is educational only: it does not ask for your name, collect assessment answers, or transmit research scores. Your official pre-/post-test and any research consent process are separate.</p></div>
+   <div class="syllabus" aria-label="Learning sequence">
+    <article class="card"><span class="n">01 · 3 MIN</span><h3>RIPE</h3><p>Decide whether the film’s technique could mislead you.</p></article>
+    <article class="card"><span class="n">02 · 4 MIN</span><h3>ABCDE</h3><p>Use a consistent, complete verbal reading sequence.</p></article>
+    <article class="card"><span class="n">03 · 3 MIN</span><h3>Try it aloud</h3><p>Interpret a new teaching image and check your reasoning.</p></article>
+   </div>
+   <div class="progress-area" aria-label="Module progress"><span class="progress-label" id="progressText">0 of 3 modules complete</span><div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-label="Modules completed" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div></div>
+  </div>
+ </section>
+ <section id="ripe" class="module">
+  <div class="container">
+   <div class="section-intro"><div><div class="section-tag">Module 01 · Image quality</div><h2>RIPE: inspect the film first.</h2><p class="section-lead">A technically poor chest radiograph can look like disease. Say these four checks in the same order every time.</p></div><span class="timepill">3 minutes</span></div>
+   <div class="twocol">
+    <div class="steps">
+     <article class="ripe-card"><div class="ripe-icon">R</div><h3>Rotation</h3><p>Compare medial clavicles with the thoracic spinous processes. Major rotation can distort the mediastinum.</p></article>
+     <article class="ripe-card"><div class="ripe-icon">I</div><h3>Inspiration</h3><p>Are lungs expanded? In adults, roughly 9–10 posterior ribs suggest good inspiration; children vary.</p></article>
+     <article class="ripe-card"><div class="ripe-icon">P</div><h3>Projection</h3><p>PA versus portable AP? Supine versus upright? AP may magnify the cardiac silhouette.</p></article>
+     <article class="ripe-card"><div class="ripe-icon">E</div><h3>Exposure</h3><p>Thoracic vertebrae should be faintly visible behind the heart without losing lung markings.</p></article>
+    </div>
+    <figure class="panel image-card" style="margin:0">
+     <div class="imgbox"><div class="placeholder">Example chest radiograph<br><small>Image loads when online</small></div><img loading="lazy" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/a/a1/Normal_posteroanterior_%28PA%29_chest_radiograph_%28X-ray%29.jpg" alt="Normal upright posteroanterior chest radiograph of an adult, showing two aerated lungs, heart, ribs, and diaphragms."></div>
+     <figcaption><span>Normal PA frontal radiograph — read quality first.</span><span>Teaching example · CC0</span></figcaption>
+     <div class="callout"><strong>Say it aloud:</strong> “This is a PA chest radiograph. Rotation is minimal; inspiration and exposure appear adequate.”</div>
+    </figure>
+   </div>
+   <div class="actionline"><button class="complete" type="button" data-complete="ripe" aria-pressed="false">Mark RIPE complete</button><span class="hint">Then move to the ABCDE sequence.</span><a class="btn btn-soft" href="#abcde">Next: ABCDE →</a></div>
+  </div>
+ </section>
+ <section id="abcde" class="module" style="background:#f0f9f6">
+  <div class="container">
+   <div class="section-intro"><div><div class="section-tag">Module 02 · Systematic interpretation</div><h2>ABCDE: describe every part.</h2><p class="section-lead">For every letter, point to a structure, describe the appearance, and say whether you see an abnormality.</p></div><span class="timepill">4 minutes</span></div>
+   <div class="twocol">
+    <div class="abcde" aria-label="ABCDE checklist">
+     <div class="ab-row"><div class="ab-letter">A</div><div class="ab-info"><h3>Airway</h3><p>Find trachea, carina, main bronchi; check any ET tube tip relative to carina.</p></div></div>
+     <div class="ab-row"><div class="ab-letter">B</div><div class="ab-info"><h3>Breathing</h3><p>Compare aeration, opacities, lung markings, pleural edges, and fluid.</p></div></div>
+     <div class="ab-row"><div class="ab-letter">C</div><div class="ab-info"><h3>Cardiac</h3><p>Examine heart/mediastinal contours and size while accounting for AP magnification and age.</p></div></div>
+     <div class="ab-row"><div class="ab-letter">D</div><div class="ab-info"><h3>Diaphragm</h3><p>Check hemidiaphragm height and both costophrenic angles.</p></div></div>
+     <div class="ab-row"><div class="ab-letter">E</div><div class="ab-info"><h3>Everything else</h3><p>Look at bones, soft tissues, lines, tubes, and devices.</p></div></div>
+    </div>
+    <div class="panel script-card"><h3>Practice saying a normal film</h3><p class="micro">Try each sentence aloud before opening the complete model script.</p>
+     <div class="script"><p><strong>A —</strong> “The trachea is near midline and the carina is identifiable.”</p><p><strong>B —</strong> “Both lungs are well aerated with visible normal vascular markings and no focal opacity.”</p><p><strong>C —</strong> “The cardiomediastinal silhouette is not enlarged on this PA film.”</p><p><strong>D —</strong> “Both costophrenic angles are sharp, and the diaphragms are visible.”</p><p><strong>E —</strong> “There is no obvious acute bone abnormality or device.”</p></div>
+     <details class="tap-toggle"><summary>Show the one-sentence impression</summary><p>“Overall, this radiograph shows no obvious acute cardiopulmonary abnormality.” Always pair the impression with what you saw.</p></details>
+     <div class="accent-band">One image. Five checks. One clear clinical summary.</div>
+    </div>
+   </div>
+   <div class="actionline"><button class="complete" type="button" data-complete="abcde" aria-pressed="false">Mark ABCDE complete</button><span class="hint">Can you say the full sequence without looking?</span><a class="btn btn-soft" href="#practice">Next: Practice →</a></div>
+  </div>
+ </section>
+ <section id="practice" class="module">
+  <div class="container">
+   <div class="section-intro"><div><div class="section-tag">Module 03 · Check your reasoning</div><h2>Look. Localize. Explain.</h2><p class="section-lead">This is a teaching exercise, not your research post-test. Review the film and answer three questions; feedback appears immediately.</p></div><span class="timepill">3 minutes</span></div>
+   <div class="challenge-shell">
+    <figure class="panel image-card" style="margin:0">
+     <div class="imgbox"><div class="placeholder">Practice chest radiograph<br><small>Image loads when online</small></div><img loading="lazy" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/5/51/X-ray_of_lobar_pneumonia.jpg" alt="Frontal chest radiograph showing a focal right middle-lobe airspace opacity; a red arrow in the source image points to the abnormal area."></div>
+     <figcaption><span>Unseen teaching example (not a workshop station case).</span><span>Right middle-lobe opacity · CC0</span></figcaption>
+     <div class="callout"><strong>Your turn:</strong> Before choosing an answer, say one sentence for A, B, C, D, and E. Then identify the dominant abnormality.</div>
+    </figure>
+    <div class="panel quiz"><h3 style="margin-bottom:17px">Three quick questions</h3>
+     <form id="practiceForm" novalidate>
+      <fieldset class="question"><legend>1. Where is the main airspace opacity?</legend>
+       <label class="answer"><input type="radio" name="q1" value="a">Right middle-lung region</label>
+       <label class="answer"><input type="radio" name="q1" value="b">Left lung apex</label>
+       <label class="answer"><input type="radio" name="q1" value="c">No focal opacity is present</label>
+      </fieldset>
+      <fieldset class="question"><legend>2. Which observation is most helpful?</legend>
+       <label class="answer"><input type="radio" name="q2" value="a">A focal right-sided airspace opacity is visible</label>
+       <label class="answer"><input type="radio" name="q2" value="b">No lung markings are seen beyond a pleural line</label>
+       <label class="answer"><input type="radio" name="q2" value="c">There is a left pleural meniscus</label>
+      </fieldset>
+      <fieldset class="question"><legend>3. What should an RT student communicate?</legend>
+       <label class="answer"><input type="radio" name="q3" value="a">“This must be bacterial pneumonia; no additional context is needed.”</label>
+       <label class="answer"><input type="radio" name="q3" value="b">“I see a focal right lung opacity; I would correlate with examination, symptoms, and the report.”</label>
+       <label class="answer"><input type="radio" name="q3" value="c">“The film is normal, so further clinical assessment is unnecessary.”</label>
+      </fieldset>
+      <p id="quizStatus" class="quiz-status" role="status" aria-live="polite"></p>
+      <button class="btn btn-dark" type="submit">Check my answers <span aria-hidden="true">→</span></button>
+      <div id="quizFeedback" class="feedback" aria-live="polite" tabindex="-1"></div>
+     </form>
+    </div>
+   </div>
+   <div class="speech-template"><strong>60-second read-aloud frame</strong><p>“This is a ___ view. RIPE suggests ___. A: ___. B: I see a ___ opacity in the ___ zone, supported by ___. C: ___. D: ___. E: ___. My overall impression is ___. For respiratory care, I would ___.”</p></div>
+   <div class="actionline"><button class="complete" type="button" data-complete="practice" aria-pressed="false">Mark practice complete</button><span class="hint">The practice feedback is for learning only and is not recorded.</span></div>
+  </div>
+ </section>
+ <section id="advanced" class="module" style="background:#f0f9f6">
+  <div class="container">
+   <div class="section-intro"><div><div class="section-tag">Optional · Look ahead</div><h2>Four clues to bring to the live workshop.</h2><p class="section-lead">You do not need to master these yet. They will be practiced with your group and an instructor.</p></div></div>
+   <div class="preview">
+    <details><summary>Silhouette sign: which normal border disappeared?</summary><p>When a normal heart or diaphragm border is lost next to an opacity, the opacity often lies in the adjacent lung. For example, loss of the right heart border can suggest right middle-lobe disease.</p></details>
+    <details><summary>Pneumonia versus atelectasis: is there volume loss?</summary><p>Both can appear white. Look for fissure displacement, crowded vessels, elevated hilum, or mediastinal shift toward the opacity: these favor atelectasis. Infection cannot be confirmed from a radiograph alone.</p></details>
+    <details><summary>ET tube, pneumothorax, or pleural fluid?</summary><p>Assess ET tube tip relative to the carina (especially in infants). Pneumothorax is suggested by a visceral pleural line with absent peripheral markings; pleural fluid may blunt the costophrenic angle or produce a meniscus. Tension physiology is a clinical emergency.</p></details>
+    <details><summary>Pulmonary edema: is the pattern diffuse?</summary><p>Bilateral interstitial or airspace opacities, vascular congestion, and sometimes pleural fluid may support edema. Integrate with cardiac findings, projection, history, and the clinical examination.</p></details>
+   </div>
+  </div>
+ </section>
+ <section id="workshop" class="module">
+  <div class="container">
+   <div class="section-intro"><div><div class="section-tag">Live workshop · Thursday, November 19, 2026</div><h2>Ready for the 80-minute workshop?</h2><p class="section-lead">11:00 AM–12:20 PM · Three groups work simultaneously with three instructors: one pediatric intensivist and two medical student facilitators. Everyone practices speaking out loud.</p></div><span class="timepill">In person · 80 minutes</span></div>
+   <div class="timeline" aria-label="Workshop schedule">
+    <article class="phase"><div class="clock">11:00–11:20</div><h3>RIPE</h3><p>8-min lesson, then Station 1 with debrief.</p></article>
+    <article class="phase"><div class="clock">11:20–11:47</div><h3>ABCDE</h3><p>10-min lesson, four patient cases, regroup.</p></article>
+    <article class="phase"><div class="clock">11:47–12:03</div><h3>Advanced ABCDE</h3><p>Localize opacity, check devices, separate patterns.</p></article>
+    <article class="phase"><div class="clock">12:03–12:20</div><h3>Apply + debrief</h3><p>Station 3: four cases, then final recap.</p></article>
+   </div>
+   <div class="finish" style="margin-top:26px"><div><h2>Remember the sequence.</h2><p>Quality first. Describe out loud. Identify the clue. Say why it matters for respiratory care.</p></div><a href="#ripe" class="btn">Review the 10-minute guide ↗</a></div>
+   <div class="refs"><p><b>Learning sources:</b> Adapted into original student-facing language from the instructor's RT workshop based on Azok &amp; Stoller, <i>Egan's Fundamentals of Respiratory Care</i>, Chapter 21. These materials support learning and do not replace radiologist reports, patient assessment, or local clinical protocols.</p>
+    <p><b>Teaching image credits:</b> Normal PA chest radiograph by <a href="https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg" target="_blank" rel="noopener noreferrer">Mikael Häggström</a> (CC0); right middle-lobe pneumonia radiograph by <a href="https://commons.wikimedia.org/wiki/File:X-ray_of_lobar_pneumonia.jpg" target="_blank" rel="noopener noreferrer">Mikael Häggström</a> (CC0). Examples are hosted by Wikimedia Commons; they require an internet connection. Image-specific diagnoses refer to the linked source material.</p>
+    <p><b>Research note:</b> Website exercises are formative only. Official study assessments, consent, data handling, and IRB determinations must be managed outside this public static page.</p>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="footer"><div class="container footer-inner"><div><b>SPEC · Southwest Pediatric Education Collaborative</b><br><small>Trainees teaching trainees. Families empowered to care.</small></div><div><a href="https://specpediatrics.github.io/">SPEC Home</a> · <a href="#before">Back to top</a><br><small>Built for RT education · 2026</small></div></div></footer>
+<script>
+(function(){
+  'use strict';
+  const completed=new Set();
+  const progressText=document.getElementById('progressText');
+  const progressTrack=document.getElementById('progressTrack');
+  const progressFill=document.getElementById('progressFill');
+  document.querySelectorAll('[data-complete]').forEach(function(button){
+   button.addEventListener('click',function(){
+    const module=button.getAttribute('data-complete');
+    if(completed.has(module)){completed.delete(module);button.classList.remove('is-done');button.setAttribute('aria-pressed','false');button.textContent='Mark '+(module==='ripe'?'RIPE':module==='abcde'?'ABCDE':'practice')+' complete';}
+    else{completed.add(module);button.classList.add('is-done');button.setAttribute('aria-pressed','true');button.textContent=(module==='ripe'?'RIPE':module==='abcde'?'ABCDE':'Practice')+' complete';}
+    const n=completed.size;
+    progressText.textContent=n+' of 3 modules complete';
+    progressTrack.setAttribute('aria-valuenow',String(n));
+    progressFill.style.width=(100*n/3)+'%';
+   });
+  });
+  const form=document.getElementById('practiceForm'), status=document.getElementById('quizStatus'), fb=document.getElementById('quizFeedback');
+  const correct={q1:'a',q2:'a',q3:'b'};
+  form.addEventListener('submit',function(evt){
+    evt.preventDefault();
+    let answered=0,score=0;
+    for(const name of ['q1','q2','q3']){
+      const chosen=form.querySelector('input[name="'+name+'"]:checked');
+      if(chosen){answered++;if(chosen.value===correct[name])score++;}
+    }
+    if(answered<3){status.textContent='Please answer all three questions before checking.';fb.classList.remove('active');return;}
+    status.textContent='';
+    fb.innerHTML='<div class="score">'+score+' / 3 — '+(score===3?'Great work!':'Review the explanations below.')+'</div>'+
+      '<p><b>1.</b> The focal opacity is in the <b>right middle-lung region</b>. Describe its location before naming a diagnosis.</p>'+
+      '<p><b>2.</b> The decisive image clue is a <b>right-sided airspace opacity</b>, rather than a pleural line or a pleural meniscus.</p>'+
+      '<p><b>3.</b> Safe RT communication describes the finding, acknowledges diagnostic limits, and correlates with clinical status and the official interpretation.</p>'+
+      '<p class="micro">This formative exercise is calculated in your browser only. No score is saved or transmitted.</p>';
+    fb.classList.add('active');
+    fb.focus();
+  });
+})();
+</script>
+</body>
+</html>
