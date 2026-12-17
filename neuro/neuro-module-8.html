@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Module 08 — CNS Infections | SPEC Pediatric Neurology</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#1B2A4A;--navy-d:#0F1D35;--navy-mid:#243660;
+  --gold:#C9A84C;--gold-l:#E8D5A3;--gold-p:#FAF6EC;
+  --crimson:#8B1A1A;--crimson-l:#FDECEA;
+  --slate:#4A5568;--muted:#718096;--light:#F7F5F0;
+  --white:#FFFFFF;--border:rgba(27,42,74,0.10);--text:#1A202C;
+  --green:#1B4332;--green-l:#D5E8D4;--green-m:#2D6A4F;
+  --teal:#1A5276;--teal-l:#D6EAF8;
+  --purple:#4A235A;--purple-l:#EBD5F5;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--white);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.7;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(15,29,53,0.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,168,76,0.18);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{width:36px;height:36px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'EB Garamond',serif;font-size:14px;font-weight:600;border:1px solid rgba(201,168,76,0.3);}
+.nav-back{text-decoration:none;color:rgba(201,168,76,0.7);font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;border:1px solid rgba(201,168,76,0.25);padding:7px 14px;border-radius:3px;transition:all 0.2s;}
+.nav-back:hover{border-color:var(--gold);color:var(--gold);}
+
+/* HERO */
+.hero{margin-top:64px;background:var(--navy-d);background-image:radial-gradient(ellipse at 80% 10%,rgba(201,168,76,0.12) 0%,transparent 50%),radial-gradient(ellipse at 10% 85%,rgba(74,35,90,0.15) 0%,transparent 45%),linear-gradient(160deg,#040A18 0%,#1B2A4A 55%,#0C1828 100%);padding:72px 40px 64px;position:relative;overflow:hidden;text-align:center;}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.025) 1px,transparent 1px);background-size:56px 56px;pointer-events:none;}
+.hero-inner{max-width:860px;margin:0 auto;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(74,35,90,0.35);border:1px solid rgba(201,168,76,0.25);border-radius:20px;padding:6px 18px;margin-bottom:24px;}
+.hero-badge span{font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);}
+.hero h1{font-family:'EB Garamond',serif;font-size:clamp(2.6rem,5vw,4.2rem);font-weight:500;color:var(--white);line-height:1.05;margin-bottom:10px;}
+.hero h1 em{font-style:italic;color:var(--gold-l);}
+.hero-rule{width:52px;height:2px;background:var(--gold);margin:22px auto;opacity:0.5;}
+.hero-sub{font-family:'EB Garamond',serif;font-size:1.2rem;font-style:italic;color:rgba(232,213,163,0.65);max-width:640px;margin:0 auto 36px;line-height:1.75;}
+.hero-tags{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+.hero-tag{background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.18);border-radius:4px;padding:6px 16px;font-size:11.5px;font-weight:600;color:rgba(232,213,163,0.55);letter-spacing:0.05em;text-transform:uppercase;}
+
+/* MODULE STRIP */
+.mod-strip{background:var(--navy-mid);border-bottom:1px solid rgba(201,168,76,0.12);padding:0 40px;overflow-x:auto;white-space:nowrap;}
+.mod-strip-inner{max-width:1040px;margin:0 auto;display:flex;}
+.ms-link{display:inline-block;padding:13px 18px;font-size:11px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;color:rgba(201,168,76,0.45);border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;}
+.ms-link:hover{color:var(--gold-l);}
+.ms-link.active{color:var(--gold);border-bottom-color:var(--gold);}
+
+/* SECTION */
+.section{padding:68px 40px;}
+.section-inner{max-width:1040px;margin:0 auto;}
+.section-alt{background:var(--light);}
+.section-dark{background:var(--navy-d);}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--crimson);margin-bottom:10px;display:block;}
+.eyebrow-gold{color:var(--gold)!important;}
+.eyebrow-teal{color:#2980B9!important;}
+.section-title{font-family:'EB Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:500;color:var(--navy);line-height:1.15;margin-bottom:8px;}
+.section-title-white{color:var(--white);}
+.sec-rule{width:40px;height:2px;background:var(--gold);margin:14px 0 20px;opacity:0.5;}
+.section-sub{font-size:0.97rem;color:var(--muted);line-height:1.82;max-width:700px;margin-bottom:36px;}
+.section-sub-white{color:rgba(232,213,163,0.6);}
+
+/* TOC */
+.toc-bar{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px;background:var(--light);border-radius:8px;border:1px solid var(--border);margin-bottom:48px;}
+.toc-lbl{font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);width:100%;margin-bottom:4px;}
+.toc-link{font-size:11.5px;font-weight:600;color:var(--navy);text-decoration:none;padding:5px 12px;border-radius:3px;border:1px solid var(--border);background:white;transition:all 0.15s;}
+.toc-link:hover{border-color:var(--gold);color:var(--crimson);}
+
+/* CALLOUTS */
+.callout{border-radius:10px;padding:20px 24px;margin:22px 0;display:flex;gap:14px;align-items:flex-start;}
+.callout-danger{background:var(--crimson-l);border:1.5px solid rgba(139,26,26,0.22);}
+.callout-warning{background:#FFFAF0;border:1.5px solid #F6AD55;}
+.callout-success{background:var(--green-l);border:1.5px solid rgba(27,67,50,0.22);}
+.callout-info{background:var(--teal-l);border:1.5px solid rgba(26,82,118,0.22);}
+.callout-purple{background:var(--purple-l);border:1.5px solid rgba(74,35,90,0.22);}
+.callout-icon{font-size:22px;flex-shrink:0;margin-top:1px;}
+.callout-text{font-size:13.5px;line-height:1.75;color:var(--slate);}
+.callout-text strong{color:var(--navy);}
+
+/* PEARL */
+.pearl-box{background:var(--navy-d);border-radius:8px;padding:20px 24px;margin:22px 0;}
+.pearl-label{font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.pearl-text{font-family:'EB Garamond',serif;font-size:1.05rem;color:rgba(232,213,163,0.88);line-height:1.7;}
+
+/* CONTENT LISTS */
+.content-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.content-list li{font-size:13.5px;color:var(--slate);display:flex;align-items:flex-start;gap:10px;line-height:1.65;}
+.content-list li::before{content:'•';color:var(--gold);font-size:15px;flex-shrink:0;margin-top:1px;}
+.content-list li.warn::before{content:'⚠';font-size:13px;}
+.content-list li.red::before{content:'✗';color:var(--crimson);font-size:13px;}
+.content-list li.check::before{content:'✓';color:var(--green-m);font-size:13px;font-weight:700;}
+
+/* CARDS */
+.card-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px;}
+.card-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:24px;}
+.card-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px;}
+.info-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:22px 20px;border-top:3px solid var(--navy);}
+.info-card.crimson{border-top-color:var(--crimson);}
+.info-card.gold{border-top-color:var(--gold);}
+.info-card.green{border-top-color:var(--green-m);}
+.info-card.teal{border-top-color:#2980B9;}
+.info-card.purple{border-top-color:#7D3C98;}
+.info-card:hover{box-shadow:0 6px 22px rgba(27,42,74,0.09);}
+.card-icon{font-size:28px;margin-bottom:10px;}
+.card-label{font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.card-title{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:8px;}
+.card-text{font-size:13px;color:var(--slate);line-height:1.7;}
+.card-text strong{color:var(--navy);}
+
+/* TABLE */
+.spec-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13px;}
+.spec-table th{background:var(--navy);color:white;padding:10px 14px;text-align:left;font-size:9.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
+.spec-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text);line-height:1.6;vertical-align:top;}
+.spec-table tr:nth-child(even) td{background:var(--light);}
+.spec-table td strong{color:var(--navy);}
+
+/* EVIDENCE BADGES */
+.ev-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 9px;border-radius:10px;margin-right:5px;}
+.ev-i{background:#D5E8D4;color:#1B4332;}
+.ev-ii{background:#D6EAF8;color:#1A5276;}
+.ev-iii{background:#FDECEA;color:#8B1A1A;}
+.ev-mixed{background:#FFFAF0;color:#7B341E;}
+
+/* TIMELINE */
+.timeline{position:relative;margin:28px 0;}
+.timeline::before{content:'';position:absolute;left:22px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--crimson),var(--gold),var(--green-m));opacity:0.35;}
+.tl-item{display:flex;gap:22px;margin-bottom:26px;}
+.tl-dot{width:46px;height:46px;border-radius:50%;background:var(--navy-d);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;font-size:16px;}
+.tl-body{flex:1;padding-top:8px;}
+.tl-label{font-size:9.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+.tl-title{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:5px;}
+.tl-text{font-size:13px;color:var(--slate);line-height:1.7;}
+.tl-text strong{color:var(--crimson);}
+
+/* MECHANISM FLOW */
+.mech-flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:24px 0;}
+.mech-step{flex:1;min-width:130px;background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:14px 12px;text-align:center;position:relative;}
+.mech-arrow{font-size:20px;color:var(--gold);opacity:0.6;padding:0 6px;flex-shrink:0;align-self:center;}
+.mech-icon{font-size:22px;margin-bottom:6px;}
+.mech-label{font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.mech-title{font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.3;}
+
+/* DARK CARD GRID (rapid recall style) */
+.dark-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px;}
+.dark-card{background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.15);border-radius:8px;padding:16px 18px;display:flex;gap:12px;}
+.dk-num{font-family:'EB Garamond',serif;font-size:1.6rem;font-weight:500;color:rgba(201,168,76,0.25);line-height:1;flex-shrink:0;min-width:28px;}
+.dk-body{}
+.dk-title{font-weight:700;color:var(--gold-l);font-size:13.5px;margin-bottom:3px;}
+.dk-text{font-size:12.5px;color:rgba(232,213,163,0.6);line-height:1.65;}
+
+/* READINESS */
+.readiness-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;}
+.readiness-item{display:flex;align-items:flex-start;gap:12px;background:var(--white);border:1px solid var(--border);border-radius:7px;padding:13px 16px;}
+.r-box{width:22px;height:22px;border:2px solid var(--green-m);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--green-m);font-size:13px;margin-top:1px;}
+.r-text{font-size:13px;color:var(--slate);line-height:1.6;}
+.r-text strong{color:var(--navy);}
+
+/* FOOTER */
+footer{background:var(--navy-d);padding:36px 40px;text-align:center;border-top:1px solid rgba(201,168,76,0.1);}
+footer p{font-size:12px;color:rgba(255,255,255,0.35);line-height:1.8;}
+footer a{color:rgba(201,168,76,0.5);text-decoration:none;}
+footer a:hover{color:var(--gold);}
+
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .section{padding:52px 20px;}
+  .card-grid-3,.card-grid-4{grid-template-columns:1fr 1fr;}
+  .card-grid-2,.dark-grid,.readiness-grid{grid-template-columns:1fr;}
+  .mech-flow{gap:8px;}
+  .mech-arrow{transform:rotate(90deg);}
+  .hero{padding:56px 20px 48px;}
+  .toc-bar{gap:7px;}
+}
+@media(max-width:560px){
+  .card-grid-3,.card-grid-4{grid-template-columns:1fr;}
+  .hero h1{font-size:2.1rem;}
+}
+
+.step-seq{display:flex;flex-direction:column;gap:10px;margin:20px 0;}
+.step-row{display:flex;gap:16px;align-items:flex-start;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:14px 18px;}
+.step-num{width:38px;height:38px;border-radius:50%;background:var(--navy);color:white;display:flex;align-items:center;justify-content:center;font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;flex-shrink:0;}
+.step-num.red{background:var(--crimson);}
+.step-num.green{background:var(--green-m);}
+.step-num.gold{background:var(--gold);color:var(--navy);}
+.step-title{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:4px;}
+.step-text{font-size:13px;color:var(--slate);line-height:1.65;}
+.step-text strong{color:var(--navy);}
+.toc-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;padding:13px 17px;background:var(--light);border-radius:8px;border:1px solid var(--border);}
+.toc-lbl{font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);width:100%;margin-bottom:3px;}
+.toc-link{font-size:11.5px;font-weight:600;color:var(--navy);text-decoration:none;padding:4px 11px;border-radius:3px;border:1px solid var(--border);background:white;transition:all 0.15s;}
+.toc-link:hover{border-color:var(--gold);color:var(--crimson);}
+.drug-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12.5px;}
+.drug-table th{background:var(--navy);color:white;padding:9px 12px;text-align:left;font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
+.drug-table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text);line-height:1.58;vertical-align:top;}
+.drug-table tr:nth-child(even) td{background:var(--light);}
+.drug-table td strong{color:var(--navy);}
+.toggle-btn{margin-top:12px;background:var(--crimson);color:white;border:none;border-radius:4px;padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Source Sans 3',sans-serif;}
+.toggle-btn:hover{background:var(--navy);}
+.case-answer{display:none;margin-top:12px;padding:14px 16px;background:white;border-radius:6px;border-left:3px solid var(--navy);}
+.case-answer.show{display:block;}
+.case-answer p{font-size:13px;color:var(--slate);line-height:1.72;margin-bottom:8px;}
+.case-answer strong{color:var(--navy);}
+@media(max-width:800px){.two-col{grid-template-columns:1fr;}}
+
+</style>
+</head>
+<body>
+<nav>
+<a class="nav-logo" href="../index.html">
+<div class="logo-mark">S</div>
+<div style="display:flex;flex-direction:column;line-height:1.15;">
+<span style="font-family:'EB Garamond',serif;font-size:16px;font-weight:600;color:var(--navy);letter-spacing:0.08em;">SPEC</span>
+<span style="font-size:8.5px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;">Southwest Pediatric Education Collaborative</span>
+</div>
+</a>
+<a class="nav-back" href="index.html">← Neurology Academy</a>
+</nav>
+<div class="mod-hero">
+<div class="hero-inner">
+<div class="breadcrumb"><a href="../index.html">SPEC</a><span style="opacity:0.35;"> › </span><span>Pediatric Neurology</span><span style="opacity:0.35;"> › </span><span>Module 08</span></div>
+<div class="mod-num">Module 08  ·  Pediatric Neurology</div>
+<h1>CNS <em>Infections</em></h1>
+<div class="hero-rule"></div>
+<p class="mod-hero-sub">Bacterial meningitis, HSV encephalitis, and autoimmune encephalitis — treat first, confirm later. A clinical framework for the most time-sensitive diagnoses in pediatric neurology.</p>
+</div>
+</div>
+<div class="mod-nav-strip"><div class="mod-nav-inner"><a class="mnav-link" href="neuro-module-6.html">06 Neurocritical Care</a><a class="mnav-link" href="neuro-module-7.html">07 Autoimmune Disorders</a><a class="mnav-link active" href="neuro-module-8.html">08 CNS Infx</a><a class="mnav-link" href="neuro-module-9.html">09 AMS</a></div></div>
+<div class="content-wrap">
+<div class="toc-bar">
+<div class="toc-lbl">Jump to Section</div>
+<a class="toc-link" href="#objectives">Objectives</a>
+<a class="toc-link" href="#spectrum">CNS Infection Spectrum</a>
+<a class="toc-link" href="#bacterial">Bacterial Meningitis</a>
+<a class="toc-link" href="#hsv">HSV Encephalitis</a>
+<a class="toc-link" href="#autoimmune">Autoimmune Encephalitis</a>
+<a class="toc-link" href="#lp">LP Safety &amp; CSF</a>
+<a class="toc-link" href="#workup">Workup</a>
+<a class="toc-link" href="#case">Case</a>
+</div>
+<div class="objectives-box" id="objectives">
+<div class="obj-label">Learning Objectives — Module 8</div>
+<div class="obj-title">By the end of this module, the learner will be able to:</div>
+<ul class="obj-list">
+<li>Distinguish bacterial meningitis, viral meningitis, HSV encephalitis, and autoimmune encephalitis by presentation, CSF profile, and workup</li>
+<li>Initiate empiric antimicrobial + dexamethasone therapy without delaying for neuroimaging when safe to do so</li>
+<li>Interpret a pediatric CSF profile and recognize when results are reassuring vs. concerning</li>
+<li>Recognize the clinical staging of anti-NMDAR encephalitis and explain why it mimics psychiatric illness early</li>
+<li>Apply LP safety criteria and identify when CT must precede lumbar puncture</li>
+<li>Describe the specific treatment approach for HSV encephalitis, bacterial meningitis, and autoimmune encephalitis</li>
+</ul>
+</div>
+<div class="mod-section" id="spectrum">
+<h2>CNS Infection <em>Spectrum</em></h2>
+<div class="sec-line"></div>
+<table class="drug-table">
+<thead><tr><th>Diagnosis</th><th>Classic Presentation</th><th>CSF Profile</th><th>Key Pathogen / Etiology</th><th>First-Line Treatment</th></tr></thead>
+<tbody>
+<tr><td><strong>Bacterial Meningitis</strong></td><td>Fever, headache, neck stiffness, photophobia; rapidly progressive over hours; petechiae or purpura (meningococcal); bulging fontanelle in infants; Kernig’s and Brudzinski’s signs unreliable in young children</td><td>WBC &gt;1,000 (PMN predominant); glucose &lt;40 or &lt;50% serum glucose; protein &gt;150; turbid, yellow, or bloody appearance</td><td>&lt;28d: GBS, <em>E. coli</em>, <em>Listeria</em>; 1–3mo: above + <em>S. pneumoniae</em>; &gt;3mo: <em>S. pneumoniae</em>, <em>N. meningitidis</em>, <em>H. influenzae</em> type b (unvaccinated)</td><td>Ceftriaxone 100 mg/kg/day IV + vancomycin 60 mg/kg/day; dexamethasone 0.15 mg/kg q6h ×4 days (before or concurrent with first antibiotic dose)</td></tr>
+<tr><td><strong>Viral Meningitis</strong></td><td>Similar symptoms but less ill-appearing; no petechiae; meningismus present; headache prominent; usually self-limited course</td><td>WBC 10–500 (lymphocyte predominant); normal glucose; mildly elevated protein; clear appearance</td><td>Enteroviruses (most common); HSV-2 (adolescents/adults); mumps (unvaccinated); VZV</td><td>Supportive; acyclovir if HSV cannot be excluded; enterovirus PCR from CSF</td></tr>
+<tr><td><strong>HSV Encephalitis</strong></td><td><strong>Fever + AMS + focal signs</strong> (temporal lobe involvement); behavioral change, olfactory hallucinations, temporal lobe seizures; one of the most treatable causes of severe encephalitis</td><td>Variable: 5–500 WBC (lymphocytic); mildly elevated protein; normal glucose; may be entirely normal early in disease</td><td>HSV-1 (children &gt;3 months and adults); HSV-2 (neonates)</td><td><strong>IV acyclovir immediately — do not await PCR.</strong> 10–20 mg/kg q8h (&gt;3 months); 20 mg/kg q8h (neonates). Treat for 21 days for encephalitis; 14 days for meningitis.</td></tr>
+<tr><td><strong>Autoimmune Encephalitis</strong></td><td>Subacute onset (days to weeks); <strong>behavioral/psychiatric change preceding neurological signs</strong>; movement disorders; autonomic instability; refractory seizures; insomnia; affects previously healthy children and teens</td><td>Often normal or mild lymphocytosis; serum and CSF autoantibody panel required for diagnosis</td><td>Anti-NMDAR (most common in children); anti-LGI1, anti-CASPR2, anti-GABA-B; paraneoplastic (anti-NMDAR with ovarian teratoma in teenage girls)</td><td>First-line immunotherapy: IVIG 2 g/kg over 2–5 days + methylprednisolone 30 mg/kg/day ×5 days; plasmapheresis for refractory; rituximab second-line; remove underlying tumor (teratoma)</td></tr>
+</tbody>
+</table>
+</div>
+<div class="mod-section" id="bacterial">
+<h2>Bacterial Meningitis: <em>Treat First, Ask Questions Later</em></h2>
+<div class="sec-line"></div>
+<div class="callout callout-danger">
+<div class="callout-icon">🚫</div>
+<div class="callout-text"><strong>Do not delay antibiotics for neuroimaging in suspected bacterial meningitis.</strong> Every hour of untreated bacterial meningitis increases mortality and neurological morbidity. Give antibiotics + dexamethasone immediately if any of these are present: fever + meningismus, petechial/purpuric rash, rapidly deteriorating mental status, or CSF-consistent illness in an ill-appearing child. LP can follow safely after imaging clears herniation risk.</div>
+</div>
+<h3 class="mod-section h3" style="margin-bottom:12px;">Empiric Regimen by Age</h3>
+<table class="drug-table">
+<thead><tr><th>Age</th><th>Empiric Antibiotics</th><th>Add Dexamethasone?</th><th>Cover for</th></tr></thead>
+<tbody>
+<tr><td><strong>&lt;28 days</strong></td><td>Ampicillin 200 mg/kg/day + cefotaxime 200 mg/kg/day (or gentamicin if cefotaxime unavailable)</td><td>Not routinely recommended in neonates (limited evidence)</td><td>GBS, <em>E. coli</em>, <em>Listeria</em>, <em>Enterococcus</em></td></tr>
+<tr><td><strong>1–3 months</strong></td><td>Ampicillin + cefotaxime OR ampicillin + ceftriaxone + vancomycin</td><td>Consider; evidence limited</td><td>Neonatal organisms + <em>S. pneumoniae</em>, <em>N. meningitidis</em></td></tr>
+<tr><td><strong>&gt;3 months</strong></td><td>Ceftriaxone 100 mg/kg/day (max 4g/day) + vancomycin 60 mg/kg/day (max 4g/day)</td><td><strong>Yes — 0.15 mg/kg IV q6h ×4 days, start before or with first antibiotic dose</strong></td><td><em>S. pneumoniae</em> (including resistant), <em>N. meningitidis</em>, <em>H. influenzae</em></td></tr>
+<tr><td><strong>All ages — add acyclovir if</strong></td><td colspan="3">HSV cannot be excluded (neonates, encephalitis features, temporal lobe findings, CSF pleocytosis without clear bacterial etiology)</td></tr>
+</tbody>
+</table>
+<h3 class="mod-section h3" style="margin:20px 0 12px;">Why Dexamethasone? Why Before Antibiotics?</h3>
+<p>Dexamethasone reduces the inflammatory response triggered by bacterial lysis. The greatest benefit is seen with <em>S. pneumoniae</em> meningitis, where it reduces hearing loss and neurological sequelae. The key: it must be given <strong>before or concurrent with</strong> the first antibiotic dose to be effective. Giving it after antibiotics provides no proven benefit. If culture results later exclude <em>S. pneumoniae</em> in children &gt;3 months, dexamethasone can be discontinued.</p>
+<div class="pearl-box">
+<div class="pearl-label">Complications to Watch For</div>
+<div class="pearl-text">"The most important complications of bacterial meningitis in the first 24–72 hours: (1) Cerebral edema — herniation risk; (2) Subdural empyema — new fever after initial improvement + focal signs; (3) Communicating hydrocephalus; (4) Sensorineural hearing loss (most common long-term sequela of pneumococcal meningitis); (5) Septic shock. Repeat LP is not routinely required if clinical improvement is clear, but is indicated for treatment failure or worsening."</div>
+</div>
+</div>
+<div class="mod-section" id="hsv">
+<h2>HSV Encephalitis: <em>Give Acyclovir First</em></h2>
+<div class="sec-line"></div>
+<div class="callout callout-danger">
+<div class="callout-icon">🚨</div>
+<div class="callout-text"><strong>HSV encephalitis is one of the most treatable causes of severe encephalitis — and one of the most time-sensitive.</strong> Delay in acyclovir initiation is directly associated with worse neurological outcome and higher mortality. Do not wait for PCR confirmation. If HSV encephalitis is on the differential, start IV acyclovir immediately.</div>
+</div>
+<h3 class="mod-section h3" style="margin-bottom:12px;">Clinical Clues to HSV Encephalitis</h3>
+<ul class="content-list">
+<li><strong>Temporal lobe involvement:</strong> Behavioral change (aggression, paranoia), memory disturbance, olfactory hallucinations, temporal lobe seizures (lip-smacking, automatisms)</li>
+<li><strong>MRI findings:</strong> T2/FLAIR hyperintensity in the temporal lobes and insula; restricted diffusion on DWI; may be subtle or absent in the first 24–48h</li>
+<li><strong>EEG findings:</strong> Temporal lobe slowing or periodic lateralized epileptiform discharges (PLEDs) over the temporal regions</li>
+<li><strong>CSF HSV PCR:</strong> Sensitivity ~95%, specificity ~99% after 72h of symptoms; may be falsely negative in the first 24–72h of illness — <strong>do not withhold treatment for a negative PCR if clinical suspicion is high</strong></li>
+<li class="warn">In neonates: HSV-2 encephalitis presents differently — often with seizures, bulging fontanelle, and skin vesicles (vesicles absent in ~40%); all neonates with fever + seizures should receive empiric acyclovir until HSV excluded</li>
+</ul>
+<h3 class="mod-section h3" style="margin:20px 0 12px;">Acyclovir Dosing</h3>
+<table class="drug-table">
+<thead><tr><th>Age</th><th>Dose</th><th>Frequency</th><th>Duration</th></tr></thead>
+<tbody>
+<tr><td>Neonates (&lt;28 days)</td><td>20 mg/kg IV</td><td>Every 8 hours</td><td>21 days (encephalitis); 14 days (skin/eye/mouth disease)</td></tr>
+<tr><td>&gt;3 months — children</td><td>10–20 mg/kg IV (max 500 mg/dose)</td><td>Every 8 hours</td><td>14–21 days (encephalitis: 21 days)</td></tr>
+<tr><td>Adolescents / adults</td><td>10 mg/kg IV (max 10 mg/kg)</td><td>Every 8 hours</td><td>14–21 days</td></tr>
+</tbody>
+</table>
+<p style="font-size:12px;color:var(--muted);margin-top:6px;">Hydrate adequately — acyclovir can cause nephrotoxicity via crystallization in renal tubules. Monitor creatinine every 48h.</p>
+</div>
+<div class="mod-section" id="autoimmune">
+<h2>Autoimmune Encephalitis: <em>The Psychiatric Mimic</em></h2>
+<div class="sec-line"></div>
+<p>Anti-NMDAR encephalitis is the most common autoimmune encephalitis in children and adolescents, and the most commonly misdiagnosed as primary psychiatric illness. Recognition requires awareness of the characteristic clinical staging.</p>
+<div class="step-seq">
+<div class="step-row"><div class="step-num gold">1</div><div><div class="step-title">Prodrome — Days 1–5</div><div class="step-text">Flu-like illness, fever, headache. Rarely recognized as the beginning of encephalitis. Often attributed to viral URI and missed.</div></div></div>
+<div class="step-row"><div class="step-num">2</div><div><div class="step-title">Psychiatric Phase — Days 5–14</div><div class="step-text"><strong>Behavioral change, agitation, paranoia, auditory or visual hallucinations, insomnia, speech changes.</strong> Most patients are admitted to psychiatry first. Antipsychotics have limited effect and may worsen dyskinesias. This is the most commonly missed diagnostic window.</div></div></div>
+<div class="step-row"><div class="step-num red">3</div><div><div class="step-title">Neurological Phase — Weeks 2–4</div><div class="step-text">Seizures (often refractory), <strong>orofacial dyskinesias</strong> (lip-smacking, chewing, grimacing), choreoathetosis, autonomic instability (temperature dysregulation, tachycardia, diaphoresis, hypersalivation), decreased level of consciousness. ICU admission typically required at this stage.</div></div></div>
+<div class="step-row"><div class="step-num green">4</div><div><div class="step-title">Recovery — Weeks to Months with Treatment</div><div class="step-text">Gradual improvement with immunotherapy. Recovery can take months and may be incomplete. <strong>Relapse occurs in 12–25%</strong> — maintenance therapy may be required. Cognitive and behavioral sequelae may persist.</div></div></div>
+</div>
+<div class="callout callout-warning">
+<div class="callout-icon">🔍</div>
+<div class="callout-text"><strong>Key diagnostic steps in anti-NMDAR encephalitis:</strong> (1) Send both <em>serum</em> AND <em>CSF</em> NMDAR antibodies — CSF is more sensitive; (2) In teenage girls: <strong>pelvic ultrasound for ovarian teratoma</strong> (present in ~50% of adolescent/young adult females); (3) MRI brain may be normal in ~50% of cases — a normal MRI does not exclude the diagnosis; (4) EEG may show “extreme delta brush” pattern (pathognomonic when present).</div>
+</div>
+<h3 class="mod-section h3" style="margin:20px 0 12px;">Treatment</h3>
+<ul class="content-list">
+<li><strong>First-line:</strong> IVIG 2 g/kg over 2–5 days AND methylprednisolone 30 mg/kg/day IV ×5 days (give both simultaneously)</li>
+<li><strong>Plasmapheresis:</strong> For patients failing first-line therapy; also used in conjunction with IVIG in severe cases</li>
+<li><strong>Tumor removal:</strong> If teratoma found — surgical removal is essential and often leads to dramatic clinical improvement</li>
+<li><strong>Second-line (refractory):</strong> Rituximab (anti-CD20) or cyclophosphamide; consult neuroimmunology</li>
+<li class="warn">Do not stop first-line immunotherapy prematurely — clinical response may take 4–8 weeks; lack of response at 2 weeks is not treatment failure</li>
+</ul>
+</div>
+<div class="mod-section" id="lp">
+<h2>LP Safety &amp; <em>CSF Interpretation</em></h2>
+<div class="sec-line"></div>
+<div class="two-col">
+<div>
+<h3 class="mod-section h3" style="margin-bottom:10px;">CT Before LP: When Required</h3>
+<ul class="content-list">
+<li>Any focal neurological deficit</li>
+<li>Papilledema on fundoscopy</li>
+<li>GCS ≤12 or rapidly deteriorating</li>
+<li>New onset seizure in the setting of suspected meningitis</li>
+<li>Immunocompromised state (HIV, post-transplant, on chemotherapy)</li>
+<li>Known or suspected CNS mass lesion, hydrocephalus, or prior neurosurgery</li>
+<li class="warn">Normal CT does NOT guarantee safe LP — herniation can occur with normal imaging. Clinical judgment remains essential.</li>
+</ul>
+</div>
+<div>
+<h3 class="mod-section h3" style="margin-bottom:10px;">Safe to LP Without CT</h3>
+<ul class="content-list">
+<li>No focal neurological deficit</li>
+<li>No papilledema on fundoscopy (examine before LP)</li>
+<li>GCS ≥13 and clinically stable</li>
+<li>No immunocompromise</li>
+<li>No known CNS disease</li>
+<li ok="">If safe: LP should NOT be delayed. Perform immediately and send CSF for cell count with differential, glucose (with simultaneous serum glucose), protein, Gram stain and culture, and HSV/enterovirus PCR in all children.</li>
+</ul>
+</div>
+</div>
+<h3 class="mod-section h3" style="margin:20px 0 12px;">CSF Profile Interpretation</h3>
+<table class="drug-table">
+<thead><tr><th>Parameter</th><th>Normal (&gt;3 months)</th><th>Bacterial Meningitis</th><th>Viral Meningitis</th><th>HSV Encephalitis</th></tr></thead>
+<tbody>
+<tr><td><strong>WBC (cells/µL)</strong></td><td>&lt;5 (0–5)</td><td>&gt;1,000 (range 100–10,000); PMN predominant</td><td>10–500; lymphocyte predominant</td><td>5–500; lymphocyte predominant; may be normal early</td></tr>
+<tr><td><strong>Glucose (mg/dL)</strong></td><td>45–80 (or &gt;50% serum glucose)</td><td>&lt;40 or &lt;50% serum; often severely low</td><td>Normal</td><td>Normal (may be mildly low)</td></tr>
+<tr><td><strong>Protein (mg/dL)</strong></td><td>15–45</td><td>&gt;150; often &gt;250</td><td>Mildly elevated (45–200)</td><td>Mildly to moderately elevated (50–200)</td></tr>
+<tr><td><strong>Appearance</strong></td><td>Clear, colorless</td><td>Turbid, cloudy, or yellow</td><td>Clear</td><td>Clear; xanthochromia rare</td></tr>
+<tr><td><strong>Opening pressure</strong></td><td>10–20 cmH&amp;sub2O</td><td>Elevated (often &gt;30)</td><td>Normal or mildly elevated</td><td>Normal or mildly elevated</td></tr>
+<tr><td><strong>Gram stain</strong></td><td>Negative</td><td>Positive in ~60–80% (higher yield before antibiotics)</td><td>Negative</td><td>Negative</td></tr>
+</tbody>
+</table>
+</div>
+<div class="mod-section" id="workup">
+<h2>Diagnostic <em>Workup</em></h2>
+<div class="sec-line"></div>
+<table class="drug-table">
+<thead><tr><th>Test</th><th>Indication</th><th>Key Notes</th></tr></thead>
+<tbody>
+<tr><td><strong>CSF PCR panel</strong></td><td>All CNS infections</td><td>HSV-1/2, enterovirus, VZV, CMV, EBV, HHV-6; meningitis/encephalitis multiplex panels now widely available; send before starting antiviral therapy ideally but do not delay acyclovir</td></tr>
+<tr><td><strong>CSF autoantibody panel</strong></td><td>Suspected autoimmune encephalitis</td><td>Anti-NMDAR, anti-LGI1, anti-CASPR2, anti-GABA-B, anti-AMPAR, anti-DPPX; send both serum AND CSF; CSF is more sensitive for anti-NMDAR antibodies</td></tr>
+<tr><td><strong>MRI brain with and without contrast</strong></td><td>All suspected encephalitis; bacterial meningitis with focal deficit or failure to improve</td><td>T2/FLAIR for encephalitis signal; DWI for acute ischemia (stroke complicating meningitis); gadolinium for meningeal enhancement and abscess</td></tr>
+<tr><td><strong>EEG</strong></td><td>Seizures; NCSE; autoimmune encephalitis; encephalopathy</td><td>Temporal slowing or PLEDs in HSV; “extreme delta brush” in anti-NMDAR; NCSE may be the only finding in refractory encephalopathy</td></tr>
+<tr><td><strong>Pelvic ultrasound</strong></td><td>All teenage girls with suspected anti-NMDAR encephalitis</td><td>Ovarian teratoma present in ~50% of adolescent females; must be removed as part of treatment; MRI pelvis if ultrasound negative</td></tr>
+<tr><td><strong>Blood cultures</strong></td><td>All suspected bacterial meningitis</td><td>Obtain before antibiotics if obtainable within 10 minutes; do NOT delay treatment to obtain cultures</td></tr>
+</tbody>
+</table>
+</div>
+<div class="mod-section" id="case">
+<h2>Case <em>Vignette</em></h2>
+<div class="sec-line"></div>
+<div class="case-box">
+<div class="case-label">Case Vignette — CNS Infection</div>
+<div class="case-title">15-Year-Old with 2 Weeks of Progressive Behavioral Change</div>
+<div class="case-text">A 15-year-old girl is brought in by her parents after 2 weeks of worsening behavioral change, insomnia, paranoia, and auditory hallucinations. She was admitted to psychiatry 1 week ago and started on antipsychotics without improvement. Today she had a generalized seizure. On exam she is agitated, mumbling incoherently, with intermittent repetitive mouth movements. Temperature 37.8°C, BP 148/92 (baseline unknown). MRI brain is normal. LP shows 22 lymphocytes, normal glucose, protein 48 mg/dL. HSV PCR pending.<br/><br/>
+<strong>What is your working diagnosis? What are the next three most important steps?</strong></div>
+<button class="toggle-btn" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'Hide Answer':'Show Answer'">Show Answer</button>
+<div class="case-answer">
+<p><strong>Working diagnosis:</strong> Anti-NMDAR encephalitis (top diagnosis). The clinical triad of: (1) subacute psychiatric prodrome in a teenage girl, (2) new seizures, and (3) orofacial dyskinesias (repetitive mouth movements) with a mild CSF pleocytosis is classic. Normal MRI does not exclude the diagnosis — MRI is normal in ~50% of anti-NMDAR cases.</p>
+<p><strong>Next three steps:</strong></p>
+<p><strong>1. Send autoimmune encephalitis panel</strong> — both serum AND CSF anti-NMDAR antibodies (CSF more sensitive). Also include anti-LGI1, anti-CASPR2, and other autoimmune encephalitis antibodies in the panel.</p>
+<p><strong>2. Pelvic ultrasound</strong> — mandatory in all teenage girls with suspected anti-NMDAR encephalitis. Ovarian teratoma is present in ~50% of adolescent females. If ultrasound is negative, follow with pelvic MRI.</p>
+<p><strong>3. Start immunotherapy without waiting for results</strong> — IVIG 2 g/kg over 2–5 days + methylprednisolone 30 mg/kg/day IV ×5 days. In a high-suspicion case like this, waiting for antibody results before treating increases time to treatment and worsens outcome.</p>
+<p><strong>Also:</strong> Continue acyclovir empirically until HSV PCR returns negative (HSV encephalitis is treatable and must not be missed). EEG to rule out NCSE contributing to AMS. Seizure management per protocol. Autonomic instability monitoring (tachycardia, BP lability).</p>
+</div>
+</div>
+<div class="quiz-box" style="margin-top:20px;">
+<div class="quiz-q">A 4-month-old presents with fever, irritability, and a bulging fontanelle. The team wants to do a CT before LP. The most appropriate management is:</div>
+<ul class="quiz-opts">
+<li onclick="markQ(this,false)">A. CT first, then LP, then antibiotics</li>
+<li onclick="markQ(this,false)">B. LP first without CT since there are no focal findings</li>
+<li onclick="markQ(this,true)">C. Antibiotics + dexamethasone + acyclovir immediately; CT; then LP if safe</li>
+<li onclick="markQ(this,false)">D. LP first, then antibiotics based on CSF results</li>
+</ul>
+<button class="show-btn" onclick="toggleA(this)">Show Answer</button>
+<div class="quiz-answer">C is correct. A bulging fontanelle in a febrile, irritable infant is a sign of elevated ICP. CT should precede LP to assess safety. However, antibiotic therapy must not be delayed waiting for imaging or LP results. Give ceftriaxone + ampicillin (for <em>Listeria</em> coverage at this age) + vancomycin + acyclovir (neonatal HSV coverage) immediately. Blood cultures before antibiotics if obtainable within 10 minutes. Then CT, then LP if imaging clears herniation risk. Dexamethasone evidence is limited in infants &lt;3 months but can be considered.</div>
+</div>
+</div>
+<div class="mod-nav-footer">
+<a class="mod-nav-btn prev" href="neuro-module-7.html">
+<span class="mnb-arrow">←</span>
+<div class="mnb-text"><span class="mnb-label">Previous</span><span class="mnb-title" style="color:var(--navy);">07 — Pediatric Stroke</span></div>
+</a>
+<a class="back-to-hub" href="index.html">↑ Neurology Academy</a>
+<a class="mod-nav-btn next" href="neuro-module-9.html">
+<div class="mnb-text" style="text-align:right;"><span class="mnb-label">Next</span><span class="mnb-title">09 — Altered Mental Status</span></div>
+<span class="mnb-arrow">→</span>
+</a>
+</div>
+<div class="refs-box">
+<div class="refs-label">Key Sources — Module 08</div>
+<ul class="ref-list">
+<li><span class="ref-num">1.</span><span>Tunkel AR, et al. Practice guidelines for the management of bacterial meningitis. <em>Clin Infect Dis.</em> 2004;39(9):1267–1284.</span></li>
+<li><span class="ref-num">2.</span><span>van de Beek D, et al. Dexamethasone in adults with bacterial meningitis. <em>N Engl J Med.</em> 2002;347(20):1549–1556.</span></li>
+<li><span class="ref-num">3.</span><span>Dalmau J, et al. Anti-NMDA-receptor encephalitis: case series and analysis of the effects of antibodies. <em>Lancet Neurol.</em> 2008;7(12):1091–1098.</span></li>
+<li><span class="ref-num">4.</span><span>Granerod J, et al. Causes of encephalitis and differences in their clinical presentations in England: a multicentre, population-based prospective study. <em>Lancet Infect Dis.</em> 2010;10(12):835–844.</span></li>
+<li><span class="ref-num">5.</span><span>Swaminathan N, et al. Herpes Simplex Encephalitis: A Review. <em>Continuum (Minneap Minn).</em> 2021;27(4):1019–1043.</span></li>
+</ul>
+</div>
+</div>
+<nav aria-label="All neurology modules" style="max-width:1100px;margin:24px auto;padding:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;border-top:1px solid #b9c5d0;font-size:14px"><a href="neuro-module-1.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">01 Neuro Exam</a><a href="neuro-module-2.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">02 Pediatric Stroke</a><a href="neuro-module-3.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">03 Epilepsy</a><a href="neuro-module-4.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">04 Headache</a><a href="neuro-module-5.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">05 Neuromuscular Disorders</a><a href="neuro-module-6.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">06 Neurocritical Care</a><a href="neuro-module-7.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">07 Autoimmune &amp; Neuroinflammatory Disorders</a><a aria-current="page" href="neuro-module-8.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none;font-weight:bold;border:2px solid #17456b">08 CNS Infections</a><a href="neuro-module-9.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">09 Altered Mental Status</a><a href="index.html#modules">All modules</a><a href="neuro-module-9.html">Next module →</a></nav><footer>
+<div class="footer-inner">
+<div class="footer-top">
+<div class="footer-brand"><span class="abbr">SPEC</span><span class="full">Southwest Pediatric Education Collaborative</span><p>Trainee-driven pediatric education for West Texas and Eastern New Mexico.</p></div>
+<div class="footer-col"><h5>Neuro Series</h5><ul>
+<li><a href="neuro-module-6.html">06 — Neurocritical Care</a></li>
+<li><a href="neuro-module-7.html">07 — Autoimmune Disorders</a></li>
+<li><a href="neuro-module-8.html">08 — CNS Infections</a></li>
+<li><a href="neuro-module-9.html">09 — Altered Mental Status</a></li>
+
+
+
+
+</ul></div>
+<div class="footer-col"><h5>SPEC</h5><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="https://specpediatrics.github.io/">SPEC main website</a></li>
+<li><a href="https://specpediatrics.github.io/">SPEC main website</a></li>
+</ul></div>
+</div>
+<div class="footer-bottom"><span>© 2025 SPEC · TTUHSC Lubbock · Educational use only.</span></div>
+</div>
+</footer>
+<script>
+function toggleA(btn){const a=btn.nextElementSibling;a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+function markQ(li,c){const opts=li.parentElement.querySelectorAll('li');let d=false;opts.forEach(o=>{if(o.classList.contains('done'))d=true;});if(d)return;li.classList.add('done');li.style.background=c?'#D5E8D4':'#FDECEA';li.style.borderColor=c?'#1B4332':'#8B1A1A';li.style.color=c?'#1B4332':'#8B1A1A';}
+</script>
+</body>
+</html>

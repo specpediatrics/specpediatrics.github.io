@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Module 09 — Altered Mental Status | SPEC Pediatric Neurology</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#1B2A4A;--navy-d:#0F1D35;--navy-mid:#243660;
+  --gold:#C9A84C;--gold-l:#E8D5A3;--gold-p:#FAF6EC;
+  --crimson:#8B1A1A;--crimson-l:#FDECEA;
+  --slate:#4A5568;--muted:#718096;--light:#F7F5F0;
+  --white:#FFFFFF;--border:rgba(27,42,74,0.10);--text:#1A202C;
+  --green:#1B4332;--green-l:#D5E8D4;--green-m:#2D6A4F;
+  --teal:#1A5276;--teal-l:#D6EAF8;
+  --purple:#4A235A;--purple-l:#EBD5F5;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--white);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.7;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(15,29,53,0.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,168,76,0.18);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{width:36px;height:36px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'EB Garamond',serif;font-size:14px;font-weight:600;border:1px solid rgba(201,168,76,0.3);}
+.nav-back{text-decoration:none;color:rgba(201,168,76,0.7);font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;border:1px solid rgba(201,168,76,0.25);padding:7px 14px;border-radius:3px;transition:all 0.2s;}
+.nav-back:hover{border-color:var(--gold);color:var(--gold);}
+
+/* HERO */
+.hero{margin-top:64px;background:var(--navy-d);background-image:radial-gradient(ellipse at 80% 10%,rgba(201,168,76,0.12) 0%,transparent 50%),radial-gradient(ellipse at 10% 85%,rgba(74,35,90,0.15) 0%,transparent 45%),linear-gradient(160deg,#040A18 0%,#1B2A4A 55%,#0C1828 100%);padding:72px 40px 64px;position:relative;overflow:hidden;text-align:center;}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.025) 1px,transparent 1px);background-size:56px 56px;pointer-events:none;}
+.hero-inner{max-width:860px;margin:0 auto;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(74,35,90,0.35);border:1px solid rgba(201,168,76,0.25);border-radius:20px;padding:6px 18px;margin-bottom:24px;}
+.hero-badge span{font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);}
+.hero h1{font-family:'EB Garamond',serif;font-size:clamp(2.6rem,5vw,4.2rem);font-weight:500;color:var(--white);line-height:1.05;margin-bottom:10px;}
+.hero h1 em{font-style:italic;color:var(--gold-l);}
+.hero-rule{width:52px;height:2px;background:var(--gold);margin:22px auto;opacity:0.5;}
+.hero-sub{font-family:'EB Garamond',serif;font-size:1.2rem;font-style:italic;color:rgba(232,213,163,0.65);max-width:640px;margin:0 auto 36px;line-height:1.75;}
+.hero-tags{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+.hero-tag{background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.18);border-radius:4px;padding:6px 16px;font-size:11.5px;font-weight:600;color:rgba(232,213,163,0.55);letter-spacing:0.05em;text-transform:uppercase;}
+
+/* MODULE STRIP */
+.mod-strip{background:var(--navy-mid);border-bottom:1px solid rgba(201,168,76,0.12);padding:0 40px;overflow-x:auto;white-space:nowrap;}
+.mod-strip-inner{max-width:1040px;margin:0 auto;display:flex;}
+.ms-link{display:inline-block;padding:13px 18px;font-size:11px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;color:rgba(201,168,76,0.45);border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;}
+.ms-link:hover{color:var(--gold-l);}
+.ms-link.active{color:var(--gold);border-bottom-color:var(--gold);}
+
+/* SECTION */
+.section{padding:68px 40px;}
+.section-inner{max-width:1040px;margin:0 auto;}
+.section-alt{background:var(--light);}
+.section-dark{background:var(--navy-d);}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--crimson);margin-bottom:10px;display:block;}
+.eyebrow-gold{color:var(--gold)!important;}
+.eyebrow-teal{color:#2980B9!important;}
+.section-title{font-family:'EB Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:500;color:var(--navy);line-height:1.15;margin-bottom:8px;}
+.section-title-white{color:var(--white);}
+.sec-rule{width:40px;height:2px;background:var(--gold);margin:14px 0 20px;opacity:0.5;}
+.section-sub{font-size:0.97rem;color:var(--muted);line-height:1.82;max-width:700px;margin-bottom:36px;}
+.section-sub-white{color:rgba(232,213,163,0.6);}
+
+/* TOC */
+.toc-bar{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px;background:var(--light);border-radius:8px;border:1px solid var(--border);margin-bottom:48px;}
+.toc-lbl{font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);width:100%;margin-bottom:4px;}
+.toc-link{font-size:11.5px;font-weight:600;color:var(--navy);text-decoration:none;padding:5px 12px;border-radius:3px;border:1px solid var(--border);background:white;transition:all 0.15s;}
+.toc-link:hover{border-color:var(--gold);color:var(--crimson);}
+
+/* CALLOUTS */
+.callout{border-radius:10px;padding:20px 24px;margin:22px 0;display:flex;gap:14px;align-items:flex-start;}
+.callout-danger{background:var(--crimson-l);border:1.5px solid rgba(139,26,26,0.22);}
+.callout-warning{background:#FFFAF0;border:1.5px solid #F6AD55;}
+.callout-success{background:var(--green-l);border:1.5px solid rgba(27,67,50,0.22);}
+.callout-info{background:var(--teal-l);border:1.5px solid rgba(26,82,118,0.22);}
+.callout-purple{background:var(--purple-l);border:1.5px solid rgba(74,35,90,0.22);}
+.callout-icon{font-size:22px;flex-shrink:0;margin-top:1px;}
+.callout-text{font-size:13.5px;line-height:1.75;color:var(--slate);}
+.callout-text strong{color:var(--navy);}
+
+/* PEARL */
+.pearl-box{background:var(--navy-d);border-radius:8px;padding:20px 24px;margin:22px 0;}
+.pearl-label{font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.pearl-text{font-family:'EB Garamond',serif;font-size:1.05rem;color:rgba(232,213,163,0.88);line-height:1.7;}
+
+/* CONTENT LISTS */
+.content-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.content-list li{font-size:13.5px;color:var(--slate);display:flex;align-items:flex-start;gap:10px;line-height:1.65;}
+.content-list li::before{content:'•';color:var(--gold);font-size:15px;flex-shrink:0;margin-top:1px;}
+.content-list li.warn::before{content:'⚠';font-size:13px;}
+.content-list li.red::before{content:'✗';color:var(--crimson);font-size:13px;}
+.content-list li.check::before{content:'✓';color:var(--green-m);font-size:13px;font-weight:700;}
+
+/* CARDS */
+.card-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px;}
+.card-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:24px;}
+.card-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px;}
+.info-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:22px 20px;border-top:3px solid var(--navy);}
+.info-card.crimson{border-top-color:var(--crimson);}
+.info-card.gold{border-top-color:var(--gold);}
+.info-card.green{border-top-color:var(--green-m);}
+.info-card.teal{border-top-color:#2980B9;}
+.info-card.purple{border-top-color:#7D3C98;}
+.info-card:hover{box-shadow:0 6px 22px rgba(27,42,74,0.09);}
+.card-icon{font-size:28px;margin-bottom:10px;}
+.card-label{font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.card-title{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:8px;}
+.card-text{font-size:13px;color:var(--slate);line-height:1.7;}
+.card-text strong{color:var(--navy);}
+
+/* TABLE */
+.spec-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13px;}
+.spec-table th{background:var(--navy);color:white;padding:10px 14px;text-align:left;font-size:9.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
+.spec-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text);line-height:1.6;vertical-align:top;}
+.spec-table tr:nth-child(even) td{background:var(--light);}
+.spec-table td strong{color:var(--navy);}
+
+/* EVIDENCE BADGES */
+.ev-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 9px;border-radius:10px;margin-right:5px;}
+.ev-i{background:#D5E8D4;color:#1B4332;}
+.ev-ii{background:#D6EAF8;color:#1A5276;}
+.ev-iii{background:#FDECEA;color:#8B1A1A;}
+.ev-mixed{background:#FFFAF0;color:#7B341E;}
+
+/* TIMELINE */
+.timeline{position:relative;margin:28px 0;}
+.timeline::before{content:'';position:absolute;left:22px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--crimson),var(--gold),var(--green-m));opacity:0.35;}
+.tl-item{display:flex;gap:22px;margin-bottom:26px;}
+.tl-dot{width:46px;height:46px;border-radius:50%;background:var(--navy-d);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;font-size:16px;}
+.tl-body{flex:1;padding-top:8px;}
+.tl-label{font-size:9.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+.tl-title{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:5px;}
+.tl-text{font-size:13px;color:var(--slate);line-height:1.7;}
+.tl-text strong{color:var(--crimson);}
+
+/* MECHANISM FLOW */
+.mech-flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:24px 0;}
+.mech-step{flex:1;min-width:130px;background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:14px 12px;text-align:center;position:relative;}
+.mech-arrow{font-size:20px;color:var(--gold);opacity:0.6;padding:0 6px;flex-shrink:0;align-self:center;}
+.mech-icon{font-size:22px;margin-bottom:6px;}
+.mech-label{font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.mech-title{font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.3;}
+
+/* DARK CARD GRID (rapid recall style) */
+.dark-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px;}
+.dark-card{background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.15);border-radius:8px;padding:16px 18px;display:flex;gap:12px;}
+.dk-num{font-family:'EB Garamond',serif;font-size:1.6rem;font-weight:500;color:rgba(201,168,76,0.25);line-height:1;flex-shrink:0;min-width:28px;}
+.dk-body{}
+.dk-title{font-weight:700;color:var(--gold-l);font-size:13.5px;margin-bottom:3px;}
+.dk-text{font-size:12.5px;color:rgba(232,213,163,0.6);line-height:1.65;}
+
+/* READINESS */
+.readiness-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;}
+.readiness-item{display:flex;align-items:flex-start;gap:12px;background:var(--white);border:1px solid var(--border);border-radius:7px;padding:13px 16px;}
+.r-box{width:22px;height:22px;border:2px solid var(--green-m);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--green-m);font-size:13px;margin-top:1px;}
+.r-text{font-size:13px;color:var(--slate);line-height:1.6;}
+.r-text strong{color:var(--navy);}
+
+/* FOOTER */
+footer{background:var(--navy-d);padding:36px 40px;text-align:center;border-top:1px solid rgba(201,168,76,0.1);}
+footer p{font-size:12px;color:rgba(255,255,255,0.35);line-height:1.8;}
+footer a{color:rgba(201,168,76,0.5);text-decoration:none;}
+footer a:hover{color:var(--gold);}
+
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .section{padding:52px 20px;}
+  .card-grid-3,.card-grid-4{grid-template-columns:1fr 1fr;}
+  .card-grid-2,.dark-grid,.readiness-grid{grid-template-columns:1fr;}
+  .mech-flow{gap:8px;}
+  .mech-arrow{transform:rotate(90deg);}
+  .hero{padding:56px 20px 48px;}
+  .toc-bar{gap:7px;}
+}
+@media(max-width:560px){
+  .card-grid-3,.card-grid-4{grid-template-columns:1fr;}
+  .hero h1{font-size:2.1rem;}
+}
+
+.step-seq{display:flex;flex-direction:column;gap:10px;margin:20px 0;}
+.step-row{display:flex;gap:16px;align-items:flex-start;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:14px 18px;}
+.step-num{width:38px;height:38px;border-radius:50%;background:var(--navy);color:white;display:flex;align-items:center;justify-content:center;font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;flex-shrink:0;}
+.step-num.red{background:var(--crimson);}
+.step-num.green{background:var(--green-m);}
+.step-num.gold{background:var(--gold);color:var(--navy);}
+.step-title{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:4px;}
+.step-text{font-size:13px;color:var(--slate);line-height:1.65;}
+.step-text strong{color:var(--navy);}
+.toc-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;padding:13px 17px;background:var(--light);border-radius:8px;border:1px solid var(--border);}
+.toc-lbl{font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);width:100%;margin-bottom:3px;}
+.toc-link{font-size:11.5px;font-weight:600;color:var(--navy);text-decoration:none;padding:4px 11px;border-radius:3px;border:1px solid var(--border);background:white;transition:all 0.15s;}
+.toc-link:hover{border-color:var(--gold);color:var(--crimson);}
+.drug-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12.5px;}
+.drug-table th{background:var(--navy);color:white;padding:9px 12px;text-align:left;font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
+.drug-table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text);line-height:1.58;vertical-align:top;}
+.drug-table tr:nth-child(even) td{background:var(--light);}
+.drug-table td strong{color:var(--navy);}
+.toggle-btn{margin-top:12px;background:var(--crimson);color:white;border:none;border-radius:4px;padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Source Sans 3',sans-serif;}
+.toggle-btn:hover{background:var(--navy);}
+.case-answer{display:none;margin-top:12px;padding:14px 16px;background:white;border-radius:6px;border-left:3px solid var(--navy);}
+.case-answer.show{display:block;}
+.case-answer p{font-size:13px;color:var(--slate);line-height:1.72;margin-bottom:8px;}
+.case-answer strong{color:var(--navy);}
+.cpn-box{background:var(--navy-d);border:1.5px solid rgba(201,168,76,0.3);border-radius:10px;padding:20px 24px;margin:22px 0;}
+.cpn-label{font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;}
+.cpn-title{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--white);margin-bottom:7px;}
+.cpn-text{font-size:13px;color:rgba(232,213,163,0.7);line-height:1.7;margin-bottom:10px;}
+.cpn-link{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(201,168,76,0.4);padding-bottom:1px;text-decoration:none;}
+@media(max-width:800px){.two-col{grid-template-columns:1fr;}}
+
+</style>
+</head>
+<body>
+<nav><a class="nav-logo" href="../index.html"><div class="logo-mark">S</div><div style="display:flex;flex-direction:column;line-height:1.15;"><span style="font-family:'EB Garamond',serif;font-size:16px;font-weight:600;color:var(--navy);letter-spacing:0.08em;">SPEC</span><span style="font-size:8.5px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;">Southwest Pediatric Education Collaborative</span></div></a><a class="nav-back" href="index.html">← Neurology Academy</a></nav>
+<div class="mod-hero"><div class="hero-inner">
+<div class="breadcrumb"><a href="../index.html">SPEC</a><span style="opacity:0.35;"> › </span><span>Pediatric Neurology</span><span style="opacity:0.35;"> › </span><span>Module 09</span></div>
+<div class="mod-num">Module 09  ·  Pediatric Neurology</div>
+<h1>Acute <em>Altered Mental Status</em></h1><div class="hero-rule"></div>
+<p class="mod-hero-sub">AEIOU-TIPS at the bedside. First 15 minutes of simultaneous stabilization and workup. Must-not-miss reversible causes. Trauma-specific AMS including AHT, VP shunt failure, and herniation.</p>
+</div></div>
+<div class="mod-nav-strip"><div class="mod-nav-inner"><a class="mnav-link" href="neuro-module-6.html">06 Neurocritical Care</a><a class="mnav-link" href="neuro-module-7.html">07 Autoimmune Disorders</a><a class="mnav-link" href="neuro-module-8.html">08 CNS Infx</a><a class="mnav-link active" href="neuro-module-9.html">09 AMS</a></div></div>
+<div class="content-wrap">
+<div class="toc-bar">
+<div class="toc-lbl">Jump to Section</div>
+<a class="toc-link" href="#objectives">Objectives</a>
+<a class="toc-link" href="#definition">Definition &amp; GCS</a>
+<a class="toc-link" href="#aeiou">AEIOU-TIPS</a>
+<a class="toc-link" href="#first15">First 15 Minutes</a>
+<a class="toc-link" href="#reversible">Must-Not-Miss</a>
+<a class="toc-link" href="#trauma-ams">Trauma &amp; AMS</a>
+<a class="toc-link" href="#case9">Case</a>
+</div>
+<div class="objectives-box" id="objectives">
+<div class="obj-label">Learning Objectives — Module 9</div>
+<div class="obj-title">By the end of this module, the learner will be able to:</div>
+<ul class="obj-list">
+<li>Construct a structured differential for acute AMS in children using AEIOU-TIPS</li>
+<li>Execute the first 15 minutes of simultaneous stabilization and workup for a child with AMS</li>
+<li>Identify the must-not-miss reversible causes requiring immediate treatment before workup completion</li>
+<li>Apply the GCS to airway management decisions in the AMS child</li>
+<li>Recognize AMS in the trauma patient including post-traumatic seizures, the lucid interval, and early herniation</li>
+<li>Describe the clinical presentation of AHT and explain when to involve child protective services</li>
+</ul>
+</div>
+<div class="mod-section" id="definition">
+<h2>Definition &amp; <em>GCS-to-Airway</em></h2>
+<div class="sec-line"></div>
+<p>Altered mental status is any change from a child’s baseline level of consciousness, cognition, behavior, or responsiveness. It is a symptom — not a diagnosis. The immediate goal is stabilization while identifying life-threatening reversible causes.</p>
+<table class="drug-table">
+<thead><tr><th>GCS Score</th><th>Clinical State</th><th>Airway Decision</th></tr></thead>
+<tbody>
+<tr><td><strong>15</strong></td><td>Normal</td><td>None required</td></tr>
+<tr><td><strong>13–14</strong></td><td>Mild impairment</td><td>Monitor closely; supplemental O&amp;sub2</td></tr>
+<tr><td><strong>9–12</strong></td><td>Moderate impairment</td><td>Prepare for possible intubation; anesthesia and RT at bedside</td></tr>
+<tr><td><strong>≤8</strong></td><td>Coma</td><td><strong>Intubation indicated</strong> unless rapidly reversible cause identified and treated within minutes (glucose, naloxone response)</td></tr>
+<tr><td><strong>Unresponsive (P or U on AVPU)</strong></td><td>Critical</td><td>Immediate airway management; full resuscitation team</td></tr>
+</tbody>
+</table>
+<div class="pearl-box">
+<div class="pearl-label">Clinical Pearl — GCS in Children</div>
+<div class="pearl-text">"The pediatric GCS uses age-appropriate verbal and motor scoring. In infants, the highest verbal score is crying (not oriented speech). The motor component is the most reliable predictor of outcome. Always use the best response, not the worst, when scoring."</div>
+</div>
+</div>
+<div class="mod-section" id="aeiou">
+<h2>AEIOU-TIPS: <em>The AMS Differential</em></h2>
+<div class="sec-line"></div>
+<table class="drug-table">
+<thead><tr><th style="width:3%;">Letter</th><th>Category</th><th>Key Pediatric Diagnoses</th><th>Bedside Clue</th></tr></thead>
+<tbody>
+<tr><td style="font-size:1.4rem;font-weight:700;color:var(--navy);"><strong>A</strong></td><td><strong>Alcohol / Toxins</strong></td><td>Ethanol (teenagers), opioid ingestion (any age), benzodiazepines, antihistamines, antipsychotics, TCA overdose, salicylates, anticholinergics, carbon monoxide</td><td>Smell; pupil size (miosis = opioids, mydriasis = anticholinergic/sympathomimetic); toxicology screen; carboxyhemoglobin</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:700;color:var(--navy);"><strong>E</strong></td><td><strong>Epilepsy</strong></td><td>Post-ictal state, non-convulsive SE (NCSE), subclinical seizures in known epilepsy</td><td>History of seizure before AMS; tongue bite; incontinence; urgently request EEG if NCSE suspected</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:700;color:var(--navy);"><strong>I</strong></td><td><strong>Insulin / Metabolic</strong></td><td>Hypoglycemia (&lt;60 mg/dL), hyperglycemia (DKA), hyponatremia (seizures, cerebral edema), hypernatremia, hepatic encephalopathy (ammonia), uremia, inborn errors of metabolism</td><td>Fingerstick glucose first; BMP; ammonia (any child with AMS of unclear cause); LFTs</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:700;color:var(--navy);"><strong>O</strong></td><td><strong>Oxygen / Opioids</strong></td><td>Hypoxia (SpO&amp;sub2 &lt;90%), hypercapnia, CO poisoning, opioid toxidrome</td><td>SpO&amp;sub2; capnography; miosis + bradypnea + AMS = opioid toxidrome; naloxone trial</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:700;color:var(--navy);"><strong>U</strong></td><td><strong>Uremia / Electrolytes</strong></td><td>AKI with uremic encephalopathy, PRES (hypertensive encephalopathy), hyperammonemia (urea cycle defects or valproate toxicity)</td><td>BMP; blood pressure (PRES); ammonia; urine</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:700;color:var(--navy);"><strong>T</strong></td><td><strong>Trauma</strong></td><td>TBI, intracranial hemorrhage, AHT, epidural/subdural hematoma, DAI, herniation syndrome</td><td>History inconsistency (AHT); fontanelle examination; retinal hemorrhages; CT brain immediately; neurosurgery notification</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:700;color:var(--navy);"><strong>I</strong></td><td><strong>Infection</strong></td><td>Bacterial meningitis, encephalitis (HSV, autoimmune), septic encephalopathy, brain abscess</td><td>Fever; meningismus; LP after imaging safety check; empiric acyclovir + antibiotics if CNS infection suspected</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:700;color:var(--navy);"><strong>P</strong></td><td><strong>Psychiatric / Psychogenic</strong></td><td>Conversion disorder, psychogenic unresponsiveness, acute psychosis</td><td>Diagnosis of exclusion only; careful somatosensory exam; avoid premature closure</td></tr>
+<tr><td style="font-size:1.4rem;font-weight:700;color:var(--navy);"><strong>S</strong></td><td><strong>Stroke / Structural / Shunt</strong></td><td>Ischemic stroke, hemorrhagic stroke, brain tumor with herniation, VP shunt failure, hydrocephalus, PRES</td><td>Focal findings; papilledema; headache pattern; CT + shunt series for shunted patients</td></tr>
+</tbody>
+</table>
+</div>
+<div class="mod-section" id="first15">
+<h2>First <em>15 Minutes</em></h2>
+<div class="sec-line"></div>
+<div class="step-seq">
+<div class="step-row"><div class="step-num red" style="font-size:0.75rem;">0–2 min</div><div><div class="step-title">Airway — Breathing — Circulation</div><div class="step-text">GCS ≤8 → prepare for RSI. O&amp;sub2 to SpO&amp;sub2 ≥95%. IV/IO access. Cardiac monitor. Pulse oximetry. Capnography if ventilated. Call for help early.</div></div></div>
+<div class="step-row"><div class="step-num red" style="font-size:0.75rem;">2–5 min</div><div><div class="step-title">Bedside Glucose — Non-Negotiable First Step</div><div class="step-text">Check glucose immediately in every child with AMS. If &lt;60 mg/dL: <strong>treat NOW</strong> — D10W 2 mL/kg IV (neonates); D25W 2 mL/kg (children &lt;8y); D50W 1 mL/kg (older children). Recheck in 15 minutes. Do not delay glucose for any other part of the workup.</div></div></div>
+<div class="step-row"><div class="step-num" style="font-size:0.75rem;">5–10 min</div><div><div class="step-title">Empiric Treatments for Reversible Causes</div><div class="step-text">
+<strong>Opioid toxidrome (miosis + bradypnea + AMS):</strong> Naloxone 0.01 mg/kg IV/IM/IN (max 0.4 mg per dose); repeat every 2–3 min; monitor for re-narcotization (naloxone half-life shorter than most opioids)<br/>
+<strong>Suspected seizure / NCSE:</strong> Lorazepam 0.1 mg/kg IV per SE protocol<br/>
+<strong>TCA overdose (wide QRS + AMS):</strong> Sodium bicarbonate 1–2 mEq/kg IV<br/>
+<strong>Anticholinergic toxidrome (mydriasis + tachycardia + dry skin + AMS):</strong> Supportive; physostigmine only in severe cases with cardiology input
+      </div></div></div>
+<div class="step-row"><div class="step-num" style="font-size:0.75rem;">10–15 min</div><div><div class="step-title">History, Focused Exam &amp; Directed Workup</div><div class="step-text">
+<strong>History:</strong> Time/mode of onset; preceding events; medications and supplements at home; possible ingestion; fever; trauma; prior seizures; VP shunt; prior neurological diagnoses<br/>
+<strong>Targeted exam:</strong> Pupil size and reactivity; fundoscopy (papilledema, retinal hemorrhages); meningismus; lateralizing signs; posturing; fontanelle<br/>
+<strong>Workup:</strong> BMP + Ca + Mg, LFTs, ammonia, CBC, blood cultures if febrile, toxicology screen (urine + serum), ABG/VBG, cortisol (if adrenal crisis possible); CT brain if trauma/focal signs/VP shunt; urgent EEG if NCSE suspected
+      </div></div></div>
+</div>
+</div>
+<div class="mod-section" id="reversible">
+<h2>Must-Not-Miss <em>Reversible Causes</em></h2>
+<div class="sec-line"></div>
+<table class="drug-table">
+<thead><tr><th>Diagnosis</th><th>Key Clue</th><th>Immediate Treatment</th></tr></thead>
+<tbody>
+<tr><td><strong>Hypoglycemia</strong></td><td>Glucose &lt;60 mg/dL (neonates &lt;45)</td><td>D25W 2 mL/kg IV; recheck in 15 min</td></tr>
+<tr><td><strong>Opioid toxidrome</strong></td><td>Miosis + bradypnea + AMS triad</td><td>Naloxone 0.01 mg/kg IV/IM/IN; repeat q2–3 min</td></tr>
+<tr><td><strong>Status epilepticus (NCSE)</strong></td><td>AMS without return to baseline post-seizure; subtle motor activity</td><td>Lorazepam per SE protocol; urgent EEG</td></tr>
+<tr><td><strong>Herniation</strong></td><td>Unequal pupils, Cushing’s triad, extensor posturing</td><td>Mannitol 1 g/kg or HTS 3% 5 mL/kg IV; hyperventilate; elevate HOB 30°; emergent CT + neurosurgery</td></tr>
+<tr><td><strong>VP shunt failure</strong></td><td>Known shunt + progressive headache, vomiting, AMS</td><td>CT brain + shunt series; neurosurgery immediately; may need emergent shunt revision</td></tr>
+<tr><td><strong>Hyponatremia</strong></td><td>Na &lt;120 mEq/L with AMS or seizure</td><td>3% NaCl 2–4 mL/kg IV over 10–15 min; raise Na by ~5 mEq/L to stop seizure/improve AMS</td></tr>
+<tr><td><strong>Bacterial meningitis</strong></td><td>Fever + meningismus or petechiae</td><td>Ceftriaxone + vancomycin + dexamethasone immediately; LP after imaging</td></tr>
+<tr><td><strong>HSV encephalitis</strong></td><td>Fever + AMS + temporal lobe features</td><td>IV acyclovir 10–20 mg/kg q8h immediately; do not await PCR</td></tr>
+</tbody>
+</table>
+</div>
+<div class="mod-section" id="trauma-ams">
+<h2>AMS in the <em>Trauma Patient</em></h2>
+<div class="sec-line"></div>
+<div class="callout callout-danger">
+<div class="callout-icon">⚠️</div>
+<div class="callout-text"><strong>Do not anchor on the obvious injury and miss a concurrent head injury.</strong> In a polytrauma child with AMS, always perform a primary and secondary survey simultaneously with a targeted neurological assessment. GCS should be trended serially every 15 minutes in the first hour — a falling GCS is more alarming than an absolute value.</div>
+</div>
+<div class="two-col">
+<div>
+<h3 class="mod-section h3" style="margin-bottom:10px;">Critical Trauma-Specific Diagnoses</h3>
+<ul class="content-list">
+<li><strong>Lucid interval (epidural hematoma):</strong> Child initially alert after head trauma, then deteriorates. Expanding EDH = neurosurgical emergency. Call immediately; do not wait for repeat imaging.</li>
+<li><strong>Post-traumatic seizures:</strong> Occur in 10–35% of severe pediatric TBI. Prophylactic levetiracetam used at many centers for first 7 days. Post-ictal state may mimic primary TBI-related AMS — EEG to confirm.</li>
+<li><strong>Herniation signs:</strong> Unequal pupils + Cushing’s triad (HTN + bradycardia + irregular breathing) + posturing = treat immediately (mannitol/HTS, hyperventilate, neurosurgery).</li>
+<li class="warn"><strong>Diffuse axonal injury (DAI):</strong> May have normal or near-normal CT with severe AMS. MRI is more sensitive. GCS disproportionately low for CT findings.</li>
+</ul>
+</div>
+<div>
+<h3 class="mod-section h3" style="margin-bottom:10px;">Abusive Head Trauma (AHT)</h3>
+<ul class="content-list">
+<li><strong>Consider AHT in:</strong> Any infant or toddler with AMS, subdural hematoma, or retinal hemorrhages without adequate explanation; history inconsistent with developmental stage or mechanism implausible for severity of injury</li>
+<li><strong>Classic triad:</strong> Subdural hematoma (often bilateral) + retinal hemorrhages + encephalopathy; not required to be present together</li>
+<li><strong>Immediate steps:</strong> Ophthalmology for retinal hemorrhages; skeletal survey (metaphyseal fractures, posterior rib fractures); child protective services and social work notification</li>
+<li class="warn">No external injuries does not exclude AHT. Absence of bruising in an infant with bilateral SDH and encephalopathy should increase — not decrease — suspicion.</li>
+<li ok="">Document factually in the medical record; avoid conclusory language before child abuse team evaluation is complete.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="mod-section" id="case9">
+<h2>Case <em>Vignette</em></h2>
+<div class="sec-line"></div>
+<div class="case-box">
+<div class="case-label">Case Vignette — AMS</div>
+<div class="case-title">6-Year-Old with VP Shunt Found Unresponsive</div>
+<div class="case-text">A 6-year-old with a VP shunt for post-infectious hydrocephalus is brought in after being found unresponsive at home. His parents report 3 days of progressive headache and vomiting. On exam: GCS 9 (E2 V3 M4), pupils equal and reactive at 3mm bilaterally, no focal deficits. BP 132/88, HR 96, RR 22. Temperature 37.2°C. No fever.<br/><br/>
+<strong>What is the most likely diagnosis? What are your immediate next steps?</strong></div>
+<button class="toggle-btn" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'Hide Answer':'Show Answer'">Show Answer</button>
+<div class="case-answer">
+<p><strong>Most likely diagnosis:</strong> VP shunt malfunction with obstructive hydrocephalus. A VP-shunted child with 3 days of progressive headache and vomiting followed by declining GCS = shunt failure until proven otherwise. The moderately elevated BP and near-Cushing’s physiology support elevated ICP.</p>
+<p><strong>Immediate next steps:</strong></p>
+<p><strong>1. CT brain without contrast immediately</strong> — evaluates ventricular size (enlarged = shunt malfunction), shunt catheter position, and complications. Do not delay for MRI.</p>
+<p><strong>2. Shunt series</strong> — plain X-rays of the entire shunt tract (skull, chest, abdomen) to identify disconnection, kinking, or hardware fracture. Order simultaneously with CT.</p>
+<p><strong>3. Neurosurgery notification immediately</strong> — do not wait for imaging results to call. If CT confirms ventricular enlargement, shunt revision may be needed urgently. If ICP is critically elevated, emergency EVD or shunt tap may be required.</p>
+<p><strong>4. Do NOT perform LP</strong> — contraindicated in the setting of suspected elevated ICP from shunt malfunction. LP in an obstructed hydrocephalus patient can precipitate herniation.</p>
+<p><strong>5. Airway monitoring:</strong> GCS 9 = prepare for possible intubation if deterioration occurs. HOB 30 degrees, supplemental O&amp;sub2, continuous monitoring.</p>
+<p><strong>If febrile:</strong> Consider shunt infection (ventriculitis) in addition to mechanical failure. Shunt tap by neurosurgery for CSF analysis would be appropriate after imaging confirms safe access.</p>
+</div>
+</div>
+<div class="quiz-box" style="margin-top:20px;">
+<div class="quiz-q">A 2-year-old is found unresponsive. Parents report she was “fine” 90 minutes ago. HR 58, BP 140/92, RR 8 irregular. GCS 4. Right pupil 6mm minimally reactive, left pupil 3mm reactive. No external injuries. The pupil exam most likely indicates:</div>
+<ul class="quiz-opts">
+<li onclick="markQ(this,false)">A. Bilateral pontine hemorrhage</li>
+<li onclick="markQ(this,true)">B. Right-sided uncal herniation compressing right CN III</li>
+<li onclick="markQ(this,false)">C. Opioid toxidrome with asymmetric effect</li>
+<li onclick="markQ(this,false)">D. Physiologic anisocoria; no intervention needed</li>
+</ul>
+<button class="show-btn" onclick="toggleA(this)">Show Answer</button>
+<div class="quiz-answer">B is correct. A dilated, minimally reactive pupil (mydriasis) ipsilateral to a suspected lesion = CN III compression from uncal herniation. The third cranial nerve is compressed against the tentorium as the temporal lobe herniates downward. This is a neurosurgical emergency. Cushing’s triad (bradycardia, hypertension, irregular respirations) confirms impending herniation. Treat immediately: mannitol or HTS bolus, hyperventilate, elevate HOB, emergent CT, neurosurgery. In a toddler with bilateral SDH (bilateral SDHs are likely given the mechanism and AMS) — AHT must be considered.</div>
+</div>
+</div>
+<div class="mod-nav-footer">
+<a class="mod-nav-btn prev" href="neuro-module-8.html"><span class="mnb-arrow">←</span><div class="mnb-text"><span class="mnb-label">Previous</span><span class="mnb-title" style="color:var(--navy);">08 — CNS Infections</span></div></a>
+<a class="back-to-hub" href="index.html">↑ Neurology Academy</a>
+<a class="mod-nav-btn next" href="index.html#modules">Return to all modules</a>
+</div>
+<div class="refs-box"><div class="refs-label">Key Sources — Module 09</div><ul class="ref-list">
+<li><span class="ref-num">1.</span><span>Bhatt GC, Das RR. Early versus late initiation of EEG in critically ill children: a systematic review and meta-analysis. <em>Crit Care.</em> 2015;19:362.</span></li>
+<li><span class="ref-num">2.</span><span>Horeczko T, Enriquez B, McGrath NE, et al. The Pediatric Assessment Triangle: accuracy of its application by nurses in the triage of children. <em>J Emerg Nurs.</em> 2013;39(2):182–189.</span></li>
+<li><span class="ref-num">3.</span><span>Christian CW, Block R; Committee on Child Abuse and Neglect. Abusive head trauma in infants and children. <em>Pediatrics.</em> 2009;123(5):1409–1411.</span></li>
+<li><span class="ref-num">4.</span><span>Fiser DH. Assessing the outcome of pediatric intensive care. <em>J Pediatr.</em> 1992;121(1):68–74.</span></li>
+</ul></div>
+</div>
+<nav aria-label="All neurology modules" style="max-width:1100px;margin:24px auto;padding:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;border-top:1px solid #b9c5d0;font-size:14px"><a href="neuro-module-1.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">01 Neuro Exam</a><a href="neuro-module-2.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">02 Pediatric Stroke</a><a href="neuro-module-3.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">03 Epilepsy</a><a href="neuro-module-4.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">04 Headache</a><a href="neuro-module-5.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">05 Neuromuscular Disorders</a><a href="neuro-module-6.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">06 Neurocritical Care</a><a href="neuro-module-7.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">07 Autoimmune &amp; Neuroinflammatory Disorders</a><a href="neuro-module-8.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none">08 CNS Infections</a><a aria-current="page" href="neuro-module-9.html" style="padding:6px 10px;border:1px solid #b9c5d0;border-radius:5px;color:#17456b;background:#fff;text-decoration:none;font-weight:bold;border:2px solid #17456b">09 Altered Mental Status</a><a href="index.html#modules">All modules</a></nav><footer><div class="footer-inner"><div class="footer-top">
+<div class="footer-brand"><span class="abbr">SPEC</span><span class="full">Southwest Pediatric Education Collaborative</span><p>Trainee-driven pediatric education.</p></div>
+<div class="footer-col"><h5>Neuro Series</h5><ul>
+<li><a href="neuro-module-6.html">06 Neurocritical Care</a></li>
+<li><a href="neuro-module-7.html">07 Autoimmune Disorders</a></li>
+<li><a href="neuro-module-8.html">08 CNS Infections</a></li>
+<li><a href="neuro-module-9.html">09 AMS</a></li>
+
+
+
+
+</ul></div>
+<div class="footer-col"><h5>SPEC</h5><ul><li><a href="index.html">Home</a></li><li><a href="https://specpediatrics.github.io/">SPEC main website</a></li></ul></div>
+</div><div class="footer-bottom"><span>© 2025 SPEC · TTUHSC Lubbock · Educational use only.</span></div></div></footer>
+<script>
+function toggleA(btn){const a=btn.nextElementSibling;a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+function markQ(li,c){const opts=li.parentElement.querySelectorAll('li');let d=false;opts.forEach(o=>{if(o.classList.contains('done'))d=true;});if(d)return;li.classList.add('done');li.style.background=c?'#D5E8D4':'#FDECEA';li.style.borderColor=c?'#1B4332':'#8B1A1A';li.style.color=c?'#1B4332':'#8B1A1A';}
+</script></body></html>
