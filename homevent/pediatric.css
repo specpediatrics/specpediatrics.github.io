@@ -1,0 +1,70 @@
+/* Pediatric academy visual layer: warmth, readability, and clear safety contrast. */
+:root{--bg:#f5f8f7;--paper:#fff;--nav:#163d43;--nav2:#215158;--ink:#173a42;--muted:#516b6f;--line:#d8e6e2;--accent:#176b66;--teal:#16877c;--light:#e9f5f1;--radius:18px;--shadow:0 6px 25px rgba(25,73,66,.055)}
+body{line-height:1.72}
+h1,h2,h3{letter-spacing:-.025em}
+#sidebar{background:linear-gradient(165deg,#173e46,#16373e);scrollbar-color:#5a8686 #16373e;padding-top:23px}
+.brand-mark{border-radius:15px;background:#f3c873;color:#23474b;box-shadow:0 4px 0 #d19e58}
+.brand small{color:#d1e2e0}.nav-heading{color:#b6d3d0;font-size:.77rem}.navlink{font-size:.91rem;padding-block:9px;border-radius:9px}.navlink.active{background:#2a5c5b;box-shadow:inset 3px 0 #eed38d}.nav-check{color:#bfe8cf}.academy{border-color:#426168}
+header{background:rgba(255,255,255,.97)}
+.hero{background:#f8eedb;color:#183e42;border-radius:28px;grid-template-columns:.91fr 1.09fr;min-height:405px;box-shadow:0 8px 24px #234b3d10}
+.hero-copy{padding:clamp(28px,4vw,57px);background:radial-gradient(ellipse at 0 100%,#fae5c8 0,transparent 60%),#fbf4e8}
+.hero .eyebrow{color:#3c6c65;letter-spacing:.07em}
+.hero h1{font-size:clamp(2.75rem,5.1vw,4.85rem);line-height:1.01;letter-spacing:-.065em;margin-bottom:18px}
+.hero h1 span{color:#d17a61}
+.hero h2{font-size:clamp(1.15rem,2.1vw,1.5rem);margin:0 0 11px;color:#2c5b57}
+.hero p:not(.eyebrow){color:#496561;font-size:1.05rem}
+.hero .light{border-color:#8aa7a1;color:#295e58;background:rgba(255,255,255,.46)}
+.hero-image{background:#e8eee1}.hero-image img{object-position:center center}
+.btn{border-radius:12px;font-size:.94rem;padding:11px 17px}.primary{background:#176c65}.secondary{border-color:#b9d0ca}
+.welcome-guide{display:flex;gap:22px;align-items:center;background:#e7f3ed;border:1px solid #cce4d8;padding:14px 26px 14px 15px;border-radius:22px;margin:20px 0;min-height:133px}
+.welcome-guide img{width:124px;height:124px;object-fit:contain;flex:none;animation:lumi-bob 2.1s ease-in-out 3;transform-origin:50% 75%}
+.welcome-guide h2{font-size:1.35rem;margin:0 0 4px}.welcome-guide p{margin:0 0 10px;color:#415f5e}
+.quick-links{display:flex;flex-wrap:wrap;gap:8px}.quick-links a{display:inline-flex;align-items:center;color:#1f625c;background:white;border:1px solid #bedbd0;border-radius:30px;font-size:.91rem;font-weight:650;padding:5px 12px}
+@keyframes lumi-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+.safety-strip{border-radius:12px;background:#fff4de;border-color:#a66d23}.safety-strip strong{font-size:1.01rem}.safety-strip p{font-size:.94rem}.safety-strip a{font-size:.94rem}
+.section{border-radius:18px;padding:clamp(18px,3vw,33px)}.section h2{margin-bottom:17px}
+.module-grid{gap:16px}.module-card{border-radius:20px;padding:22px;min-height:220px;position:relative;overflow:hidden;border-color:#d5e5df;gap:11px}
+.module-card .module-icon{width:47px;height:47px;border-radius:15px;background:#dff3ed;color:#206a66;font-size:25px}
+.module-card:nth-child(3n+2) .module-icon{background:#e2edf9;color:#3f679f}
+.module-card:nth-child(3n+3) .module-icon{background:#ffe8dd;color:#a45e41}
+.module-card[href="alarms.html"] .module-icon,.module-card[href="emergencies.html"] .module-icon{background:#fff0d8;color:#885519}
+.module-card h3{font-size:1.16rem;line-height:1.33}.module-card p{font-size:.96rem;line-height:1.55}.module-card small{font-size:.78rem;color:#4f6d6e}.module-open{font-size:.9rem}
+.page-title{max-width:none;background:linear-gradient(120deg,#e7f3ef,#f6f8f3);padding:25px 28px 18px;border:1px solid #dbe9e3;border-radius:20px;margin-bottom:20px}
+.page-title h1{margin-bottom:12px}.page-title .lead{font-size:1.06rem;margin-bottom:7px;max-width:1000px}
+.page-title .eyebrow{margin-bottom:10px}
+body[data-page="alarms"] .page-title,body[data-page="emergencies"] .page-title{background:#f9f5ec;border-color:#e8dfce}
+.topic-nav{border:1px solid #d4e4df;border-radius:13px;background:white;margin:0 0 18px;overflow:hidden}
+.topic-nav summary{cursor:pointer;font-weight:750;color:#285e59;padding:11px 16px;font-size:.96rem}
+.topic-nav summary span{font-size:.82rem;font-weight:500;color:var(--muted);margin-left:8px}
+.topic-nav nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 20px;padding:0 16px 16px}
+.topic-nav a{font-size:.94rem;font-weight:550;padding:7px 9px;border-radius:8px;background:#eff7f3;line-height:1.4;color:#255e57}
+.topic-nav a:hover{background:#dfeee8}
+.section[id]{scroll-margin-top:95px}
+.lumi-tip{display:flex;align-items:center;gap:16px;padding:10px 21px 11px 10px;background:#faf3e7;border:1px solid #ebdfc9;border-radius:19px;margin:18px 0;color:#39534e}
+.lumi-tip img{width:95px;height:95px;object-fit:contain;flex:none}.lumi-name{font-size:.8rem;font-weight:700;color:#96654b}.lumi-tip h2{font-size:1.15rem;margin:0 0 3px}.lumi-tip p{margin:0;font-size:.98rem;line-height:1.55}
+.night-feature{display:grid;grid-template-columns:1fr 1fr;border-radius:19px;overflow:hidden;background:#293c59;color:#fff;align-items:center;margin:18px 0}
+.night-feature img{width:100%;height:100%;min-height:200px;max-height:270px;object-fit:cover}.night-feature>div{padding:26px}.night-feature h2{color:#fff;margin:0 0 12px}.night-feature p{color:#e2e8f4;margin:0}
+table{font-size:.99rem;line-height:1.6}th{font-size:.9rem;background:#e4f0ec;color:#1e5752}td{font-weight:400}tbody tr:nth-child(even){background:#f7faf8}.table-scroll{border-radius:13px}
+.callout{font-size:1rem;line-height:1.6;background:#eaf6ef;border-radius:12px}.callout.warning{background:#fff3de;color:#61431f}
+.callout.warning strong{color:#705018}
+.figure figcaption,.caption{font-size:.86rem;color:#43636a}.figure{border-radius:15px}.references{font-size:.93rem}.references>span{font-size:.84rem}
+.tabs button,.atlas-btn{font-size:.94rem}.quiz h3{font-size:1.05rem}.choice{font-size:1rem}.feedback{font-size:.96rem}.tool label,.clinical-sim label{font-size:.96rem}
+.wave-stage{position:relative}.wave-stage canvas{width:100%;height:auto}.wave-stage #wave-marker{position:absolute;top:6%;bottom:12%;width:2px;border:0;background:#d27b43;pointer-events:none;opacity:0;left:12.5%;box-shadow:0 0 0 2px #ffffff99}
+.wave-stage #wave-marker.shown{opacity:1}.breath-player{display:flex;gap:16px;align-items:center;background:#e5f2ea;border:1px solid #c8e0d2;border-radius:15px;padding:12px 18px;margin:12px 0 8px}
+.breath-player img{height:94px;width:94px;object-fit:contain;transform-origin:center;flex:none}.breath-player p{font-size:.88rem;margin:4px 0 9px;color:#46615b}.breath-player strong{font-size:1.04rem}.breath-player .btn{font-size:.88rem;padding:8px 12px}
+@media(max-width:1180px){.hero-copy{padding:30px}.hero{min-height:350px}}
+@media(max-width:620px){.hero{grid-template-columns:1fr;border-radius:20px}.hero-copy{padding:28px 22px}.hero-image{min-height:0;aspect-ratio:3/2}.hero h1{font-size:3.15rem}.hero h2{font-size:1.15rem}.welcome-guide{gap:10px;padding:13px 12px}.welcome-guide img{width:82px;height:82px}.welcome-guide h2{font-size:1.15rem}.welcome-guide p{font-size:.92rem}.quick-links a{font-size:.83rem;padding:4px 9px}.page-title{padding:19px 17px}.page-title h1{font-size:2.3rem}.page-title .lead{font-size:1rem}.topic-nav nav{grid-template-columns:1fr}.lumi-tip{gap:10px;padding:10px}.lumi-tip img{width:65px;height:65px}.lumi-tip p{font-size:.92rem}.night-feature{grid-template-columns:1fr}.night-feature img{height:auto;max-height:none;min-height:0}.night-feature>div{padding:18px}.module-card{min-height:180px}.section{padding:17px 14px}table{font-size:.93rem}.breath-player{gap:10px;padding:10px}.breath-player img{width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.welcome-guide img,.module-card,.btn{animation:none!important;transition:none!important}.module-card:hover{transform:none}}
+@media print{.welcome-guide,.breath-player,.topic-nav{display:none}.page-title,.hero{background:white;color:var(--ink)}}
+/* Keep the artwork and the patient-safety reminder visible together on desktop. */
+@media(min-width:621px){
+ .hero{grid-template-columns:1fr 1.19fr;min-height:0}
+ .hero-copy{padding:32px clamp(22px,2.65vw,37px)}
+ .hero h1{font-size:clamp(2.6rem,4.1vw,3.65rem);letter-spacing:-.058em;margin-bottom:14px}
+ .hero .eyebrow{margin-bottom:10px}.hero h2{margin-bottom:8px}.hero-actions{margin-top:5px;gap:8px}
+ .hero-copy p:not(.eyebrow){margin-bottom:12px;font-size:1rem;line-height:1.55}
+ .hero-image img{object-fit:cover;object-position:center}
+ .hero-image{min-height:370px}
+}
+body[data-page="index"] .safety-strip{margin:16px 0 16px}
+body[data-page="index"] .welcome-guide{margin:16px 0 25px}

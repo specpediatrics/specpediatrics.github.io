@@ -1,0 +1,50 @@
+/* Alarm Academy · visual-first reading path */
+.alarm-child-intro{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:23px;background:#fbf2e4;border:1px solid #ecdfc9;border-radius:19px;padding:14px 22px 14px 14px;margin:17px 0}
+.alarm-child-intro img{display:block;width:100%;height:auto;border-radius:14px;object-fit:contain;aspect-ratio:1}
+.alarm-child-intro h2{font-size:clamp(1.5rem,2.4vw,2rem);margin:0 0 7px;color:#234d48}
+.alarm-child-intro p{line-height:1.5;margin-bottom:9px;color:#486660}
+.alarm-child-intro .caption{font-size:.82rem;margin:9px 0 0}
+.alarm-intro-steps{display:flex;flex-wrap:wrap;gap:7px 13px;font-size:.91rem;font-weight:650;color:#345d56}
+.alarm-intro-steps span{display:flex;align-items:center;gap:6px}.alarm-intro-steps b{display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;background:#e2eee1;color:#1d6555;font-size:.85rem}
+.alarm-lab{border:1px solid #d0e0da;border-radius:17px;overflow:hidden;background:#f6faf7;margin:12px 0 16px}
+.alarm-scenario-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px;border-bottom:1px solid #d7e6df;background:#edf6f0}
+.alarm-scenario{text-align:left;display:flex;flex-direction:column;justify-content:center;border:1px solid #ccdfd6;background:white;padding:11px 12px;min-height:70px;border-radius:12px;color:var(--ink);line-height:1.35;transition:background .15s,border-color .15s}
+.alarm-scenario strong{font-size:.94rem;line-height:1.25}.alarm-scenario small{font-size:.79rem;color:#57716b;margin-top:5px;line-height:1.3}
+.alarm-scenario:hover{background:#f2f9f5;border-color:#7db7a7}.alarm-scenario.selected{border-color:#2b8b7c;box-shadow:0 0 0 1px #2b8b7c;background:#e0f2e7}.alarm-scenario.selected strong{color:#1c5e50}
+.alarm-lab-main{padding:17px}
+.alarm-lab-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.alarm-lab-heading h3{font-size:1.27rem;margin:2px 0}.alarm-kicker{font-size:.78rem;color:#55746b;font-weight:750}
+.alarm-lab-heading button{font-size:.88rem;flex:none}
+.alarm-mode-control{border:1px solid #d4e5dc;border-radius:11px;background:#fff;padding:10px 12px;margin:10px 0}
+.alarm-mode-control[hidden]{display:none}.alarm-mode-control span{display:block;font-size:.88rem;color:#466c61;font-weight:650;margin-bottom:8px}.alarm-mode-control .tabs{margin:0}
+#alarm-scene-canvas{display:block;width:100%;height:auto;border:1px solid #d6e5dc;border-radius:13px;background:#f1f8f5}
+.alarm-diagram-legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:9px 0 16px;color:#506f66;font-size:.84rem;align-items:center}
+.alarm-diagram-legend span{display:flex;align-items:center;gap:5px}.alarm-diagram-legend i{width:10px;height:10px;border-radius:50%;background:#187f74;display:inline-block;flex:none}.alarm-diagram-legend span:nth-child(2) i{background:#b96d32}
+.alarm-measures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 13px}
+.alarm-measures div{min-width:0;background:white;border:1px solid #d2e3dc;border-radius:11px;padding:12px 14px}
+.alarm-measures span{display:block;color:#54706a;font-size:.84rem;font-weight:650;line-height:1.35;margin:0 0 6px}
+.alarm-measures b{display:block;font-size:1rem;line-height:1.42;color:#234d47;overflow-wrap:anywhere}
+.alarm-possible{background:#e3f3e7;padding:14px 18px;border-left:4px solid #30866d;border-radius:11px;color:#315448}
+.alarm-possible.warn{background:#fff1da;border-color:#bd7a3d;color:#634625}
+.alarm-possible span{display:block;font-size:.81rem;font-weight:750;margin-bottom:4px}.alarm-possible strong{display:block;font-size:1.08rem;line-height:1.4;color:inherit}.alarm-possible p{margin:7px 0 0;line-height:1.55;font-size:.95rem}
+.dec-evidence-spotlight{display:grid;grid-template-columns:minmax(135px,.7fr) minmax(0,1.5fr);gap:20px;align-items:center;margin:18px 0;padding:16px 20px;border:1px solid #ead9bd;background:#fff5e4;border-radius:15px}
+.dec-count{display:flex;flex-direction:column;gap:3px}.dec-count strong{font-size:clamp(2.5rem,4.5vw,3.7rem);color:#9b572b;line-height:1.05;letter-spacing:-.045em}.dec-count span{font-weight:750;color:#744d31;line-height:1.3}.dec-count small{font-size:.79rem;color:#765b42;line-height:1.4}
+.dec-evidence-spotlight p{margin:3px 0;line-height:1.5}.dec-evidence-spotlight h3{margin-bottom:6px;color:#684a32}
+.alarm-threshold{padding:17px;border:1px solid #d4e3dc;border-radius:15px;background:#f4f9f6;margin:10px 0 17px}
+.threshold-head{display:flex;justify-content:space-between;gap:13px;align-items:flex-start;flex-wrap:wrap}.threshold-head p{margin:0 0 10px;font-size:.93rem;color:#557269}.threshold-head h3{margin:0 0 4px}.threshold-controls{display:flex;gap:7px;flex-wrap:wrap}.threshold-controls button{font-size:.87rem}
+.threshold-inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 15px}.threshold-inputs label{font-weight:650;display:block;padding:11px 13px;background:white;border:1px solid #d5e4dc;border-radius:11px;line-height:1.4}.threshold-inputs output{float:right;font-weight:800;color:#176c62}.threshold-inputs input{display:block;width:100%;accent-color:#208b77;margin:10px 0 4px}.threshold-inputs small{color:#5a756d;font-size:.8rem;font-weight:500;display:block}
+#threshold-canvas{display:block;width:100%;height:auto;border:1px solid #cfe2d7;border-radius:10px;background:#f6faf7}
+.threshold-status{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}.threshold-status>div{background:white;border:1px solid #cfe1d8;border-radius:11px;padding:11px 14px}.threshold-status span{display:block;font-size:.84rem;color:#54746b;font-weight:650}.threshold-status strong{font-size:1.14rem;color:#1c6253}.threshold-status .detected{color:#985b2e}
+.alarm-mini-explanation,.alarm-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.alarm-mini-explanation>div{background:#f5f7ef;border:1px solid #dfe5d8;padding:14px 16px;border-radius:13px}.alarm-mini-explanation p{font-size:.94rem;line-height:1.5;margin:5px 0 0;color:#53645c}
+.alarm-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 19px}
+.alarm-quick{border:1px solid #d6e4dd;background:#fbfdfa;border-radius:14px;padding:15px 16px}
+.alarm-quick h3{font-size:1.1rem;color:#225f55;margin-bottom:12px}.alarm-quick>div{margin:8px 0 9px}.alarm-quick>div:last-child{padding-top:9px;border-top:1px solid #e0e8df;margin-bottom:0}
+.alarm-quick span{display:block;color:#5b776e;font-size:.81rem;font-weight:650;margin-bottom:2px}.alarm-quick strong{font-size:.97rem;line-height:1.4;color:#234b44;display:block}.alarm-quick p{margin:0;color:#50645d;font-size:.95rem;line-height:1.5}
+.alarm-reference{border:1px solid #d5e3dd;border-radius:13px;background:#f9fcfa;margin:10px 0;overflow:hidden}.alarm-reference summary{cursor:pointer;display:list-item;padding:15px 17px;color:#235c52;line-height:1.45}
+.alarm-reference summary strong{font-size:1.02rem}.alarm-reference summary small{display:block;margin-left:20px;color:#516e66;font-size:.86rem;font-weight:500}.alarm-reference[open] summary{background:#e8f3eb;border-bottom:1px solid #cfe1d7}.alarm-reference-body{padding:11px 17px 20px}.alarm-reference-body .table-scroll{margin-top:11px}.alarm-reference-body .references{margin-top:10px}
+body[data-page="alarms"] .section{margin:19px 0}body[data-page="alarms"] .section .references{font-size:.83rem}body[data-page="alarms"] .section .sub{line-height:1.5;margin-top:-9px}
+@media(max-width:900px){.alarm-scenario-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.alarm-lab-main{padding:12px}}
+@media(max-width:620px){.alarm-child-intro{grid-template-columns:100px minmax(0,1fr);gap:12px;padding:12px}.alarm-child-intro h2{font-size:1.35rem}.alarm-child-intro p{font-size:.94rem}.alarm-child-intro .caption{font-size:.75rem}.alarm-intro-steps{font-size:.82rem;gap:5px}.alarm-intro-steps b{width:20px;height:20px}.alarm-scenario-grid{padding:9px;gap:6px}.alarm-scenario{padding:8px 9px;min-height:65px}.alarm-scenario strong{font-size:.88rem}.alarm-scenario small{font-size:.75rem}.alarm-lab-heading h3{font-size:1.08rem}.alarm-lab-heading button{padding:7px 9px;font-size:.79rem}.alarm-lab-main{padding:10px}.alarm-measures{grid-template-columns:1fr}.alarm-measures div{padding:10px 13px}.alarm-diagram-legend{font-size:.77rem;gap:6px 11px}.alarm-possible{padding:11px 12px}.dec-evidence-spotlight{grid-template-columns:1fr;gap:10px;padding:15px}.alarm-threshold{padding:11px}.threshold-inputs,.threshold-status,.alarm-mini-explanation,.alarm-card-grid{grid-template-columns:1fr}.threshold-head h3{font-size:1.05rem}.alarm-reference summary{padding:12px 13px}.alarm-reference-body{padding:8px 10px 14px}.alarm-reference summary small{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.alarm-scenario{transition:none}}
+
+.alarm-jump{font-size:.86rem;padding:7px 12px;margin-top:10px}

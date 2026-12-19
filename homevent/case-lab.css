@@ -1,0 +1,38 @@
+/* Learning lab — accessible decision simulation; never a live patient-management tool. */
+.case-dashboard{display:grid;grid-template-columns:minmax(200px, .85fr) minmax(0,2fr);gap:18px;align-items:start;margin:22px 0 32px}
+.case-list-wrap{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow)}
+.case-list-title{padding:4px 2px 10px}.case-list-title h2{font-size:1.15rem;margin:0 0 3px}.case-list-title>span{font-size:.84rem;color:var(--muted);font-weight:650}
+.case-list{display:flex;flex-direction:column;gap:8px}
+.case-select{display:grid;grid-template-columns:37px minmax(0,1fr) 18px;text-align:left;align-items:center;gap:9px;width:100%;border:1px solid #dce8e4;background:#fff;border-radius:12px;color:var(--ink);padding:11px 8px}
+.case-select:hover{border-color:#91bfb1;background:#f3f9f6}.case-select.selected{border-color:#6ca99c;background:#e7f3ed;box-shadow:inset 3px 0 #248375}.case-icon{display:grid;place-items:center;color:#246b64;background:#e2f0e9;border-radius:11px;width:37px;height:37px;font-size:24px;font-weight:700}
+.case-select[data-case="decann"] .case-icon,.case-select[data-case="infection"] .case-icon{color:#7e5219;background:#fff0d9}
+.case-select strong{display:block;font-size:.91rem;line-height:1.35}.case-select small{display:block;font-size:.78rem;color:#536b68;line-height:1.4;margin-top:4px}.case-status{font-weight:750;font-size:.78rem;text-align:center;color:#276a54}
+.case-stage{min-width:0;background:white;border:1px solid var(--line);border-radius:19px;padding:clamp(16px,2.8vw,28px);box-shadow:var(--shadow)}
+.case-stage-header{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.case-topic{color:#24685d;font-weight:750;font-size:.84rem}.case-stage-header #case-step-count{background:#f4f6ee;color:#51635b;font-weight:650;font-size:.84rem;padding:4px 10px;border-radius:9px}
+.case-stage #case-title{font-size:clamp(1.55rem,2.6vw,2.15rem);margin:0 0 10px}.case-stage #case-intro{font-size:1rem;color:#3e5c5b}
+.case-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}
+.case-metrics>div{border:1px solid #d3e3de;background:#f2f7f5;border-radius:11px;padding:11px;min-width:0}
+.case-metrics span{display:block;color:#486865;font-size:.81rem;line-height:1.25;margin-bottom:6px}
+.case-metrics strong{display:block;overflow-wrap:anywhere;font-size:.97rem;line-height:1.4;color:#194c46}
+.case-step-track{display:flex;gap:7px;margin:19px 0}.case-step-track span{flex:1;height:6px;background:#dce8e4;border-radius:10px}.case-step-track span.current{background:#a5cbbf}.case-step-track span.answered{background:#248575}
+.case-clue{border-left:3px solid #91bfb2;padding:10px 14px;background:#f4f8f6;border-radius:8px;margin:10px 0 16px;color:#3c5d5a;line-height:1.55}
+.case-stage #case-question{font-size:1.18rem;line-height:1.38;margin-bottom:13px}
+.case-options{display:flex;flex-direction:column;gap:9px}
+.case-option{border:1px solid #cbded6;background:white;display:flex;align-items:flex-start;text-align:left;gap:10px;border-radius:11px;padding:12px 13px;color:#173a42;font-size:1rem;line-height:1.48;width:100%}
+.case-option-letter{display:grid;place-items:center;flex:none;width:28px;height:28px;border:1px solid #d2e3db;background:#f0f6f2;border-radius:9px;font-weight:750;color:#386b5e;font-size:.88rem}
+.case-option:hover:not(:disabled){background:#f0f8f3;border-color:#7eb5a6}.case-option:disabled{cursor:default;opacity:1}
+.case-option.right{border-color:#65a985;background:#eaf6ed}.case-option.right .case-option-letter{background:#cfead7;color:#1b5e3c}.case-option.chosen-wrong{border-color:#d0a178;background:#fff3e6}.case-option.chosen-wrong .case-option-letter{background:#f5ddc4;color:#825520}
+.case-feedback{border-radius:11px;border-left:4px solid #3f9364;background:#eaf5ed;padding:13px 16px;margin-top:16px;line-height:1.55}
+.case-feedback.review{border-left-color:#b17b35;background:#fff4e2}.case-feedback strong{display:block;margin-bottom:5px}.case-feedback p{margin:0 0 7px}.case-feedback .case-takeaway{font-weight:650;margin:0}
+.case-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:19px 0;flex-wrap:wrap}.case-actions button:disabled{opacity:.48;cursor:not-allowed}
+.case-evidence{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.case-evidence summary{font-size:.92rem;font-weight:700;color:#275e56;cursor:pointer}.case-evidence a{display:block;margin:6px 0;font-size:.91rem;overflow-wrap:anywhere}
+.case-reflection{padding-left:23px;line-height:1.6}.case-reflection li{margin:8px 0}.case-stage [hidden]{display:none!important}
+.practice-case-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid #cde2d8;background:#e9f5ee;border-radius:15px;padding:17px 20px;margin:20px 0}
+.practice-case-cta h3{margin:0 0 4px}.practice-case-cta p{margin:0;color:#486762;font-size:.95rem}.practice-case-cta a{flex:none}
+body[data-page=cases] .callout.warning{margin:0 0 14px}
+@media(max-width:900px){.case-dashboard{grid-template-columns:minmax(180px, .8fr) minmax(0,2fr)}.case-stage{padding:18px}.case-select{grid-template-columns:31px minmax(0,1fr) 15px}.case-icon{width:31px;height:31px}}
+@media(max-width:720px){.case-dashboard{grid-template-columns:1fr}.case-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.case-select{grid-template-columns:31px minmax(0,1fr);padding:9px}.case-status{grid-column:2;text-align:left}.case-list-wrap{padding:12px}.case-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.case-metrics>div:last-child:nth-child(odd){grid-column:1/-1}.practice-case-cta{align-items:flex-start;flex-direction:column}.case-stage{padding:16px}}
+@media(max-width:400px){.case-list{grid-template-columns:1fr}.case-select{grid-template-columns:31px minmax(0,1fr) 16px}.case-status{grid-column:auto}}
+/* The redesigned Lumi floats and expands gently rather than walking or gesturing. */
+@keyframes lumi-bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.025)}}
